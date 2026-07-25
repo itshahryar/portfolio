@@ -38,7 +38,7 @@ const About = () => {
               Full-stack engineer & AI solution architect
             </p>
             <p className="text-secondary text-xs leading-relaxed">
-              Building scalable <span className="text-[#915EFF]">web applications</span> with <span className="text-[#915EFF]">AI</span> integration, <span className="text-[#915EFF]">LLMs</span>, and <span className="text-[#915EFF]">RAG systems</span>, focused on performance, efficiency, and measurable impact.
+              Building scalable <span className="text-[#915EFF]">web applications</span> with <span className="text-[#915EFF]">AI</span> integration, focused on performance, efficiency, and measurable impact.
             </p>
           </div>
         </motion.div>
