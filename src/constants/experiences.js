@@ -2,9 +2,20 @@ import {
   niten,
   portusx,
   v3,
+  flyrank,
 } from "../assets";
 
 export const experiences = [
+  {
+    title: "Front-end AI Engineer - Internship",
+    company_name: "FlyRank AI",
+    icon: flyrank,
+    iconBg: "#E6DEDD",
+    date: "Jul 2026 – Present",
+    points: [
+      "Currently interning at FlyRank AI as an AI intern, focusing on **Front-end AI Engineering**.",
+    ],
+  },
   {
     title: "Associate Software Engineer",
     company_name: "Nitensclue",

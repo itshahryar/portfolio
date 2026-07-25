@@ -39,6 +39,7 @@ import v3 from "./company/v3.jpeg";
 import tesla from "./company/tesla.png";
 import portusx2 from "./portusx2.png";
 import niten from "./company/niten.png";
+import flyrank from "./company/flyrank_logo.jpg";
 
 import carrent from "./carrent.png";
 import jobit from "./jobit.png";
@@ -111,6 +112,7 @@ export {
   v3,
   niten,
   tesla,
+  flyrank,
   carrent,
   jobit,
   tripguide,
