@@ -42,8 +42,8 @@ const Hero = () => {
 
           {/* Download CV Button with shine effect */}
           <motion.a
-            href="/Shahryar Resume (Full Stack).pdf"
-            download="Shahryar_Resume_Full_Stack.pdf"
+            href="/Shahryar_Amjad_Resume.pdf"
+            download="Shahryar_Amjad_Resume.pdf"
             className="mt-6 relative overflow-hidden inline-flex items-center justify-center px-3 py-1.5 sm:px-5 sm:py-2.5 bg-[#915EFF] text-white font-medium rounded-lg shadow-lg hover:bg-[#7a4de6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#915EFF] focus:ring-opacity-50"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
