@@ -1,95 +1,120 @@
 import React from "react";
-
-import { styles } from "../style";
+import { motion } from "framer-motion";
 import { experiences } from "../constants";
 import { SectionWrapper } from "../hoc";
 import parseDescription from "../utils/parseDescription.jsx";
 
-const ExperienceCard = ({ experience }) => {
+const ExperienceCard = ({ experience, index, isLast }) => {
+  const isCurrent = experience.date.includes("Present");
+
   return (
-    <div className="group relative bg-gradient-to-br from-tertiary to-black/40 rounded-2xl p-6 border border-purple-500/10 hover:border-purple-500/25 shadow-lg hover:shadow-purple-500/5 transition-all duration-500 backdrop-blur-sm">
-
-      {/* ── Header ────────────────────────────────── */}
-      <div className="flex items-start gap-4 mb-5">
-        {/* Icon */}
-        <div
-          className="flex-shrink-0 w-12 h-12 rounded-xl shadow-md flex items-center justify-center"
-          style={{ background: experience.iconBg }}
-        >
-          <img
-            src={experience.icon}
-            alt={experience.company_name}
-            className="w-6 h-6 object-contain"
-          />
-        </div>
-
-        {/* Title Block */}
-        <div className="flex-1 min-w-0">
-          <h3 className="text-white text-base font-semibold leading-tight truncate">
-            {experience.title}
-          </h3>
-          <p className="text-purple-400 text-sm font-medium mt-0.5">
-            {experience.company_name}
-          </p>
-          <p className="text-gray-500 text-xs mt-1 font-mono tracking-wide">
-            {experience.date}
-          </p>
-        </div>
-
-        {/* Badge */}
-        {experience.date.includes("Present") && (
-          <span className="flex-shrink-0 bg-green-500/10 text-green-400 text-[10px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-full border border-green-500/20">
-            Current
-          </span>
-        )}
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.45, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-10 items-start relative"
+    >
+      {/* ── Left: date + badge ── */}
+      <div className="flex md:flex-col items-center md:items-end justify-between md:justify-start gap-1.5 md:pr-8 md:pt-5 text-left md:text-right">
+        <span className="text-[13px] font-mono text-white/50 leading-tight">
+          {isCurrent
+            ? experience.date.split("Present").map((part, i, arr) =>
+                i < arr.length - 1
+                  ? <span key={i}>{part}<span className="text-green-400">Present</span></span>
+                  : <span key={i}>{part}</span>
+              )
+            : experience.date}
+        </span>
       </div>
 
-      {/* ── Divider ───────────────────────────────── */}
-      <div className="border-t border-white/5 mb-4" />
+      {/* ── Spine dot ── */}
+      <div className="hidden md:block absolute left-[200px] top-6 z-10 -translate-x-1/2">
+        <div
+          className="w-3 h-3 rounded-full ring-4 ring-[#050816] bg-[#915EFF]"
+        />
+      </div>
 
-      {/* ── Bullet Points ─────────────────────────── */}
-      <ul className="space-y-2.5">
-        {experience.points.map((point, index) => (
-          <li
-            key={`experience-point-${index}`}
-            className="text-gray-400 text-sm leading-relaxed flex items-start gap-3"
-          >
-            <span className="flex-shrink-0 w-1 h-1 bg-purple-500 rounded-full mt-2" />
-            <span className="flex-1">{parseDescription(point)}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+      {/* ── Right: card ── */}
+      <div
+        className={`rounded-xl border p-5 flex flex-col gap-4 transition-colors duration-200 ${
+          isCurrent
+            ? "bg-[#1a0f2e] border-[#915EFF]/30 hover:border-[#915EFF]/50"
+            : "bg-[#110e22] border-white/[0.07] hover:border-white/15"
+        }`}
+      >
+        {/* Card header */}
+        <header className="flex items-center gap-4">
+          <div>
+            <h2 className="text-white text-[15px] font-semibold leading-tight">
+              {experience.title}
+            </h2>
+            <span className="text-[#915EFF] text-sm font-medium">
+              {experience.company_name}
+            </span>
+          </div>
+        </header>
+
+        {/* Divider */}
+        <div className="border-t border-white/[0.06]" />
+
+        {/* Bullet points */}
+        <ul className="flex flex-col gap-3">
+          {experience.points.map((point, i) => (
+            <li key={i} className="flex items-start gap-3">
+              <svg
+                className="w-4 h-4 text-[#915EFF] flex-shrink-0 mt-0.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+              <p className="text-white/55 text-sm leading-relaxed flex-1">
+                {parseDescription(point)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </motion.article>
   );
 };
 
 const Experience = () => {
   return (
     <>
-      <div className="mt-5 text-center">
-        <p className="text-secondary uppercase text-sm tracking-wider">
-          What I have done so far
-        </p>
-        <h2 className="text-white text-3xl font-bold">
-          Work Experience.
-        </h2>
+      {/* ── Section header ── */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-white/[0.07] mb-10">
+        <div>
+          <p className="text-[#915EFF] uppercase text-[11px] tracking-[0.25em] font-semibold mb-2">
+            What I have done so far
+          </p>
+          <h1 className="text-white text-2xl md:text-3xl font-bold tracking-tight">
+            Work Experience.
+          </h1>
+        </div>
       </div>
 
-      <div className="mt-20">
-        {experiences.map((experience, index) => (
-          <div key={`experience-wrapper-${index}`}>
+      {/* ── Timeline ── */}
+      <div className="relative">
+        {/* Vertical spine */}
+        <div className="hidden md:block absolute left-[200px] top-6 bottom-6 w-px bg-gradient-to-b from-[#915EFF]/30 via-white/10 to-transparent" />
+
+        <div className="flex flex-col gap-8">
+          {experiences.map((experience, index) => (
             <ExperienceCard
+              key={`exp-${index}`}
               experience={experience}
+              index={index}
+              isLast={index === experiences.length - 1}
             />
-            {index < experiences.length - 1 && (
-              <div className="my-8 h-px bg-gradient-to-r from-transparent via-purple-500/20 to-transparent"></div>
-            )}
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </>
   );
 };
 
 export default SectionWrapper(Experience, "work");
-

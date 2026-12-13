@@ -13,18 +13,6 @@ const ExperiencePreviewCard = ({ experience }) => {
     >
       {/* ── Header ────────────────────────────────── */}
       <div className="flex items-start gap-4 mb-5">
-        {/* Icon */}
-        <div
-          className="flex-shrink-0 w-12 h-12 rounded-xl shadow-md flex items-center justify-center"
-          style={{ background: experience.iconBg }}
-        >
-          <img
-            src={experience.icon}
-            alt={experience.company_name}
-            className="w-6 h-6 object-contain"
-          />
-        </div>
-
         {/* Title Block */}
         <div className="flex-1 min-w-0">
           <h3 className="text-white text-base font-semibold leading-tight truncate">
