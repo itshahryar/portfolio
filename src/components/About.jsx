@@ -65,7 +65,7 @@ const About = () => {
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
                 <span className="w-2 h-2 rounded-full bg-[#915EFF] mt-2 flex-shrink-0"></span>
-                <span><span className="text-[#915EFF]">Associate Software Engineer (ASE)</span> and <span className="text-[#915EFF]">Full-Stack Developer</span> specializing in MERN, Next.js, and FastAPI.</span>
+                <span><span className="text-[#915EFF]">Software Eng. (SE)</span> and <span className="text-[#915EFF]">Full-Stack Developer</span> specializing in MERN, Next.js, and FastAPI.</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-2 h-2 rounded-full bg-[#915EFF] mt-2 flex-shrink-0"></span>

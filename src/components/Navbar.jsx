@@ -124,7 +124,7 @@ const Navbar = () => {
             <img src={logo} alt="logo" className="w-9 h-9 object-contain" />
             <p className="text-white text-[18px] font-bold cursor-pointer flex">
               Shahryar's Portfolio &nbsp;
-              <span className="sm:block hidden"> | ASE</span>
+              <span className="sm:block hidden"> | Software Eng.</span>
             </p>
           </Link>
 
@@ -180,7 +180,7 @@ const Navbar = () => {
                 to="/skills"
                 className="text-[18px] font-medium cursor-pointer text-secondary hover:text-white"
               >
-                Skills
+                Expertise
               </Link>
             </li>
 
@@ -328,7 +328,7 @@ const Navbar = () => {
                     setActive("Skills");
                   }}
                 >
-                  <Link to="/skills">Skills</Link>
+                  <Link to="/skills">Expertise</Link>
                 </li>
                 
                 {/* Works link */}

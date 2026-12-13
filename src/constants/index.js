@@ -5,3 +5,4 @@ export { experiences } from './experiences';
 export { certifications } from './certifications';
 export { testimonials } from './testimonials';
 export { projects } from './projects';
+export { skillAreas } from './skillAreas';
