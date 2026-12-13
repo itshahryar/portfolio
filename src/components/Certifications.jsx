@@ -1,79 +1,77 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { certifications } from "../constants";
+import { FaDownload, FaBuilding, FaCalendarAlt } from 'react-icons/fa';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 import 'swiper/css';
-import { certifications } from "../constants";
 
-const CompanyLogosSlider = () => {
-  const companyLogos = [
-    { id: 1, name: 'Microsoft', logo: '/logos/microsoft.png' },
-    { id: 2, name: 'HP', logo: '/logos/hp.png' },
-    { id: 3, name: 'UNICEF', logo: '/logos/unicef.png' },
-    { id: 4, name: 'Google Developers', logo: '/logos/google-developers.png' },
-    { id: 5, name: 'Un Women', logo: '/logos/un-women.png' },
-    { id: 6, name: 'Open Learn', logo: '/logos/open.png' },
-    { id: 7, name: 'COMSATS', logo: '/logos/cui-nobg.png' },
-  ];
+// ── Company logos slider ──────────────────────────────────────────────────
+const companyLogos = [
+  { name: 'Microsoft',         logo: '/logos/microsoft.png' },
+  { name: 'HP',                logo: '/logos/hp.png' },
+  { name: 'UNICEF',            logo: '/logos/unicef.png' },
+  { name: 'Google Developers', logo: '/logos/google-developers.png' },
+  { name: 'UN Women',          logo: '/logos/un-women.png' },
+  { name: 'OpenLearn',         logo: '/logos/open.png' },
+  { name: 'COMSATS',           logo: '/logos/cui-nobg.png' },
+];
 
-  return (
-    <div className="py-8 overflow-hidden">
-      <Swiper
-        modules={[Autoplay]}
-        spaceBetween={30}
-        slidesPerView={5}
-        breakpoints={{
-          320: { slidesPerView: 2 },
-          768: { slidesPerView: 3 },
-          1024: { slidesPerView: 5 },
-        }}
-        loop={true}
-        freeMode={true}
-        speed={1300}
-        autoplay={{
-          delay: 0,
-          disableOnInteraction: false,
-        }}
-        allowTouchMove={false}
-        className="w-full"
-      >
-        {companyLogos.concat(companyLogos).map((company, index) => (
-          <SwiperSlide key={index}>
-            <div className="flex justify-center items-center h-24 w-24 opacity-80 transition-opacity duration-300">
-              <img
-                src={company.logo}
-                alt={company.name}
-                className="h-full w-full object-contain"
-              />
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-    </div>
-  );
-};
-
-const Tooltip = ({ title, isVisible }) => {
-  return (
-    <motion.div 
-      className="absolute bottom-full right-0 mb-2 bg-[#1d1836]/95 backdrop-blur-sm text-white px-3 py-1.5 rounded-lg shadow-lg z-10 pointer-events-none border border-white/[0.08]"
-      initial={{ opacity: 0, y: 10 }} 
-      animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 10 }} 
-      transition={{ duration: 0.2 }} 
+const CompanyLogosSlider = () => (
+  <div className="relative overflow-hidden py-6">
+    <Swiper
+      modules={[Autoplay]}
+      spaceBetween={48}
+      slidesPerView={2}
+      breakpoints={{
+        480:  { slidesPerView: 3 },
+        768:  { slidesPerView: 4 },
+        1024: { slidesPerView: 6 },
+      }}
+      loop
+      speed={2500}
+      autoplay={{ delay: 0, disableOnInteraction: false }}
+      allowTouchMove={false}
+      className="w-full"
     >
-      <div className="flex items-center gap-2 whitespace-nowrap">
-        <div className="text-sm font-medium">Download</div>
-        <div className="w-1 h-1 bg-white/60 rounded-full"></div>
-        <div className="text-sm text-white/90 max-w-[150px] truncate">{title}</div>
-      </div>
-      <div className="absolute top-full right-4 -mt-1 w-2 h-2 bg-[#1d1836]/95 border-r border-b border-white/[0.08] transform rotate-45"></div>
-    </motion.div>
-  );
+      {[...companyLogos, ...companyLogos].map((co, i) => (
+        <SwiperSlide key={i}>
+          <div className="flex items-center justify-center h-14 hover:opacity-80 transition-opacity duration-300">
+            <img
+              src={co.logo}
+              alt={co.name}
+              className={`object-contain ${co.name === 'Microsoft' ? 'h-14 w-40' : 'h-14 w-32'}`}
+            />
+          </div>
+        </SwiperSlide>
+      ))}
+    </Swiper>
+  </div>
+);
+
+// ── Type config ────────────────────────────────────────────────────────────
+const typeConfig = {
+  experience:    { label: "Experience Letters",          color: "bg-blue-500/15 text-blue-300 border-blue-500/25" },
+  workshop:      { label: "Workshop & Bootcamp",         color: "bg-orange-500/15 text-orange-300 border-orange-500/25" },
+  credential:    { label: "Credential",                  color: "bg-purple-500/15 text-purple-300 border-purple-500/25" },
+  "social-impact": { label: "Social Impact",            color: "bg-green-500/15 text-green-300 border-green-500/25" },
+  language:      { label: "Language",                    color: "bg-cyan-500/15 text-cyan-300 border-cyan-500/25" },
+  recommendation:{ label: "Recommendation",             color: "bg-pink-500/15 text-pink-300 border-pink-500/25" },
 };
 
-const CertificationCard = ({ title, date, issuedBy, image, downloadTo }) => {
-  const [isHovering, setIsHovering] = useState(false);
-  
+const categories = [
+  { key: "All",          label: "All" },
+  { key: "experience",   label: "Experience Letters" },
+  { key: "workshop",     label: "Workshops" },
+  { key: "credential",   label: "Credentials" },
+  { key: "social-impact",label: "Social Impact" },
+  { key: "language",     label: "Language" },
+];
+
+// ── Card ──────────────────────────────────────────────────────────────────
+const CertificationCard = ({ title, date, issuedBy, image, downloadTo, type }) => {
+  const badge = typeConfig[type] || typeConfig.credential;
+
   const handleDownload = () => {
     const link = document.createElement('a');
     link.href = downloadTo;
@@ -85,214 +83,166 @@ const CertificationCard = ({ title, date, issuedBy, image, downloadTo }) => {
   };
 
   return (
-    <div className="group bg-gradient-to-br from-[#1d1836] to-black/40 rounded-2xl w-full h-full text-left shadow-lg transition-all duration-500 backdrop-blur-sm border border-white/[0.06] hover:ring-1 hover:ring-purple-500/25 overflow-hidden flex flex-col">
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 8 }}
+      transition={{ duration: 0.3 }}
+      className="group bg-[#110e22] border border-white/[0.07] hover:border-[#915EFF]/30 rounded-xl overflow-hidden flex flex-col transition-colors duration-200"
+    >
       {/* Image */}
-      <div className="relative w-full h-[230px] bg-[#12101f] overflow-hidden flex items-center justify-center p-3">
+      <div className="relative w-full h-[200px] bg-[#0d0b1a] flex items-center justify-center p-4 overflow-hidden">
         <img
           src={image}
           alt={title}
-          className="max-w-full max-h-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+          className="max-w-full max-h-full object-contain group-hover:scale-[1.02] transition-transform duration-500"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1d1836] via-transparent to-transparent pointer-events-none" />
-        
-        {/* Download Button */}
-        <div 
-          className="absolute bottom-3 right-3 z-10"
-          onMouseEnter={() => setIsHovering(true)}
-          onMouseLeave={() => setIsHovering(false)}
-        >
-          <Tooltip title={title} isVisible={isHovering} />
-          <motion.button
-            onClick={handleDownload}
-            className="w-9 h-9 bg-purple-600/80 hover:bg-purple-600 rounded-lg flex items-center justify-center shadow-lg shadow-purple-500/20 transition-colors duration-200"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            aria-label="Download document"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-3.5 w-3.5 text-white"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path
-                fillRule="evenodd"
-                d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </motion.button>
-        </div>
       </div>
 
       {/* Content */}
       <div className="p-4 flex flex-col flex-1">
-        <h3 className="text-white text-[16px] font-semibold leading-tight flex-1">
+        <h3 className="text-white text-[14px] font-semibold leading-snug flex-1">
           {title}
         </h3>
 
-        {/* Divider */}
-        <div className="border-t border-white/5 mt-3 mb-2.5" />
+        <div className="border-t border-white/[0.06] mt-3 mb-3" />
 
-        {/* Meta Info */}
-        <div className="space-y-1">
-          <p className="text-[12px] flex items-center gap-2 text-gray-400">
-            <svg className="w-3 h-3 text-purple-600 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
+        <div className="space-y-1.5">
+          <p className="text-[12px] flex items-center gap-2 text-white/40">
+            <FaBuilding className="text-[#915EFF] flex-shrink-0" />
             {issuedBy}
           </p>
-          <p className="text-[12px] flex items-center gap-2 text-gray-400">
-            <svg className="w-3 h-3 text-purple-600 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" />
-            </svg>
+          <p className="text-[12px] flex items-center gap-2 text-white/40">
+            <FaCalendarAlt className="text-[#915EFF] flex-shrink-0" />
             {date}
           </p>
         </div>
+
+        <button
+          onClick={handleDownload}
+          className="mt-4 w-full flex items-center justify-center gap-2 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] hover:bg-[#915EFF]/15 hover:border-[#915EFF]/40 text-white/60 hover:text-white text-[12px] font-medium transition-all duration-200"
+        >
+          <FaDownload className="text-xs" />
+          Download
+        </button>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
+// ── Section divider ───────────────────────────────────────────────────────
+const SectionDivider = ({ title }) => (
+  <div className="flex items-center gap-4 mb-6 mt-12">
+    <div className="flex-1 h-px bg-white/[0.07]" />
+    <span className="text-white/50 text-[11px] font-semibold uppercase tracking-[0.2em]">{title}</span>
+    <div className="flex-1 h-px bg-white/[0.07]" />
+  </div>
+);
+
+// ── Main component ────────────────────────────────────────────────────────
 const Certifications = () => {
   const [activeFilter, setActiveFilter] = useState('All');
 
-  const displayNameToType = {
-    'Experience Letters': 'experience',
-    'Workshops & Bootcamps': 'workshop',
-    'Credentials / Learnings': 'credential',
-    'Social Impact & Awareness': 'social-impact',
-    'Language Proficiency': 'language',
-    // 'Letters of Recommendation': 'recommendation',
+  const filtered = activeFilter === 'All'
+    ? null
+    : certifications.filter(c => c.type === activeFilter);
+
+  const grouped = {
+    experience:    certifications.filter(c => c.type === "experience"),
+    workshop:      certifications.filter(c => c.type === "workshop"),
+    credential:    certifications.filter(c => c.type === "credential"),
+    "social-impact": certifications.filter(c => c.type === "social-impact"),
+    language:      certifications.filter(c => c.type === "language"),
   };
 
-  const groupedCertifications = {
-    all: certifications,
-    experience: certifications.filter(cert => cert.type === "experience"),
-    workshops: certifications.filter(cert => cert.type === "workshop"),
-    credentials: certifications.filter(cert => cert.type === "credential"),
-    socialImpact: certifications.filter(cert => cert.type === "social-impact"),
-    language: certifications.filter(cert => cert.type === "language"),
-    recommendation: certifications.filter(cert => cert.type === "recommendation")
-  };
-
-  const categories = ['All', 'Experience Letters', 'Workshops & Bootcamps', 'Credentials / Learnings', 'Social Impact & Awareness', 'Language Proficiency'/*, 'Letters of Recommendation'*/];
-
-  const filteredCertifications = activeFilter === 'All'
-    ? certifications
-    : certifications.filter(cert => {
-        const certType = displayNameToType[activeFilter];
-        return cert.type === certType;
-      });
-
-  const totalCertifications = certifications.length;
-  const filteredCount = filteredCertifications.length;
-
-  const renderSection = (title, items, keyPrefix) => {
-    if (items.length === 0) return null;
-    
-    return (
-      <div className="mt-20">
-        <div className="flex items-center mb-10">
-          <div className="flex-grow border-t border-white/10"></div>
-          <h3 className="mx-4 text-white text-2xl font-semibold whitespace-nowrap">{title}</h3>
-          <div className="flex-grow border-t border-white/10"></div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {items.map((cert, index) => (
-            <CertificationCard
-              key={`${keyPrefix}-${index}`}
-              title={cert.title}
-              date={cert.date}
-              issuedBy={cert.issuedBy}
-              image={cert.image}
-              downloadTo={cert.downloadTo}
-            />
-          ))}
-        </div>
-      </div>
-    );
+  const groupLabels = {
+    experience:      "Experience Letters",
+    workshop:        "Workshops & Bootcamps",
+    credential:      "Credentials & Learnings",
+    "social-impact": "Social Impact & Awareness",
+    language:        "Language Proficiency",
   };
 
   return (
     <section className="bg-transparent pt-[120px] pb-20">
       <div className="px-6 sm:px-16 max-w-7xl mx-auto">
-        <div className="mt-5">
-          <p className="text-gray-400 uppercase text-sm tracking-wider">Documents & Credentials</p>
-          <h2 className="text-white text-3xl md:text-4xl font-bold mt-2">Credentials & <span className="text-[#915EFF]">Certifications</span></h2>
-          <p className="text-gray-400 text-[17px] max-w-3xl leading-[30px] mt-4">
-            A curated collection of <span className="text-[#915EFF]">experience letters</span>, <span className="text-[#915EFF]">certifications</span>, <span className="text-[#915EFF]">workshops</span>, and <span className="text-[#915EFF]">bootcamps</span> showcasing my <span className="text-[#915EFF]">professional growth</span> and <span className="text-[#915EFF]">technical expertise</span>.
+
+        {/* Header */}
+        <div className="mb-10">
+          <p className="text-[#915EFF] uppercase text-[11px] tracking-[0.25em] font-semibold mb-2">
+            Documents & Credentials
+          </p>
+          <h1 className="text-white text-2xl md:text-3xl font-bold tracking-tight">
+            Credentials & Certifications
+          </h1>
+          <p className="text-secondary text-[14px] max-w-2xl leading-relaxed mt-2">
+            Experience letters, certifications, workshops, and credentials documenting my professional and academic journey.
           </p>
         </div>
 
-        {/* Company Logos Slider */}
-        <div className="mt-12">
+        {/* Issuer logos strip */}
+        <div className="mb-10 border-y border-white/[0.05] -mx-6 sm:-mx-16 px-6 sm:px-16">
+          <p className="text-white/20 text-[10px] uppercase tracking-[0.25em] font-semibold text-center pt-4 mb-2">Issued by</p>
           <CompanyLogosSlider />
         </div>
 
-        {/* Filter Buttons */}
-        <div className="mt-12 flex flex-wrap gap-3">
-          {categories.map((category) => (
-            <motion.button
-              key={category}
-              onClick={() => setActiveFilter(category)}
-              className={`px-5 py-2 rounded-lg font-medium text-sm transition-colors duration-200 ${
-                activeFilter === category
-                  ? 'bg-purple-600/80 hover:bg-purple-600 text-white shadow-lg shadow-purple-500/20'
-                  : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-white/[0.06] hover:border-white/10'
+        {/* Filter pills */}
+        <div className="flex flex-wrap gap-2 mb-8">
+          {categories.map(({ key, label }) => (
+            <button
+              key={key}
+              onClick={() => setActiveFilter(key)}
+              className={`px-4 py-1.5 rounded-lg text-[13px] font-medium transition-all duration-200 ${
+                activeFilter === key
+                  ? 'bg-[#915EFF] text-white shadow-lg shadow-[#915EFF]/20'
+                  : 'bg-white/[0.04] border border-white/[0.07] text-white/50 hover:text-white hover:bg-white/[0.08]'
               }`}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
             >
-              {category}
-            </motion.button>
+              {label}
+              {key !== 'All' && (
+                <span className={`ml-1.5 text-[11px] ${activeFilter === key ? 'text-white/70' : 'text-white/25'}`}>
+                  {certifications.filter(c => c.type === key).length}
+                </span>
+              )}
+            </button>
           ))}
         </div>
 
-        {/* Certification Count */}
-        <div className="mt-4 text-gray-400 text-sm">
-          Showing{" "}
-          <span className="text-white font-semibold">{filteredCount}</span> of{" "}
-          <span className="text-white font-semibold">{totalCertifications}</span>{" "}
-          documents
-          {activeFilter !== 'All' && (
-            <> in <span className="capitalize text-white/80">{activeFilter}</span></>
-          )}
-          .
-        </div>
+        {/* Count */}
+        <p className="text-white/25 text-[12px] mb-8">
+          Showing <span className="text-white/60 font-medium">{filtered ? filtered.length : certifications.length}</span> documents
+        </p>
 
-        {/* Filtered View */}
-        {activeFilter === 'All' ? (
-          <>
-            {renderSection('Experience Letters', groupedCertifications.experience, 'experience')}
-            {renderSection('Workshops & Bootcamps', groupedCertifications.workshops, 'workshops')}
-            {renderSection('Credentials / Learnings', groupedCertifications.credentials, 'credentials')}
-            {renderSection('Social Impact & Awareness', groupedCertifications.socialImpact, 'social')}
-            {renderSection('Language Proficiency', groupedCertifications.language, 'language')}
-            {/* {renderSection('Letters of Recommendation', groupedCertifications.recommendation, 'recommendation')} */}
-          </>
-        ) : (
-          <div className="mt-12">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-              {filteredCertifications.map((cert, index) => (
-                <CertificationCard
-                  key={`filtered-${index}`}
-                  title={cert.title}
-                  date={cert.date}
-                  issuedBy={cert.issuedBy}
-                  image={cert.image}
-                  downloadTo={cert.downloadTo}
-                />
+        {/* Grid — filtered */}
+        {activeFilter !== 'All' && (
+          <motion.div
+            layout
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+          >
+            <AnimatePresence>
+              {filtered.map((cert, i) => (
+                <CertificationCard key={`f-${i}`} {...cert} />
               ))}
-            </div>
-            {filteredCertifications.length === 0 && (
-              <div className="text-center py-20">
-                <p className="text-gray-400 text-lg">No documents found in this category.</p>
-              </div>
-            )}
-          </div>
+            </AnimatePresence>
+          </motion.div>
         )}
+
+        {/* Grid — grouped (All) */}
+        {activeFilter === 'All' && Object.entries(grouped).map(([key, items]) => {
+          if (!items.length) return null;
+          return (
+            <div key={key}>
+              <SectionDivider title={groupLabels[key]} />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {items.map((cert, i) => (
+                  <CertificationCard key={`${key}-${i}`} {...cert} />
+                ))}
+              </div>
+            </div>
+          );
+        })}
+
       </div>
     </section>
   );
