@@ -1,11 +1,9 @@
-import logo from "./logo.svg";
 import backend from "./backend.png";
 import creator from "./creator.jpg";
 import mobile from "./mobile.png";
-import web from "./web.png";
 import web2 from "./web2.png";
 import web3 from "./web3.png";
-import compV from "./compV.png"
+import compV from "./compV.png";
 
 import github from "./github.png";
 import menu from "./menu.svg";
@@ -33,10 +31,7 @@ import gemini from "./tech/gemini.png";
 import shadcn from "./tech/shadcn.png";
 import prisma from "./tech/prisma.png";
 
-import meta from "./company/meta.png";
-import shopify from "./company/shopify.png";
 import v3 from "./company/v3.jpeg";
-import tesla from "./company/tesla.png";
 import portusx2 from "./portusx2.png";
 import niten from "./company/niten.png";
 import flyrank from "./company/flyrank_logo.jpg";
@@ -75,7 +70,6 @@ import cui from "./education/cui.jpg";
 import cuiNobg from "./education/cui-nobg.png";
 
 export {
-  logo,
   next,
   yolo,
   Ai,
@@ -88,7 +82,6 @@ export {
   creator,
   mobile,
   event,
-  web,
   web2,
   web3,
   github,
@@ -107,11 +100,8 @@ export {
   tailwind,
   typescript,
   threejs,
-  meta,
-  shopify,
   v3,
   niten,
-  tesla,
   flyrank,
   carrent,
   jobit,
@@ -135,13 +125,13 @@ export {
   workshop,
   compV,
   unicefCertificate,
-chineseCourse,
-hpResume,
-hpCybersecurity,
-doctorPortfolioImage,
-artistPortfolioImage,
-bio,
-hamnaPortfolioImage,
-englishProef,
-legal,
+  chineseCourse,
+  hpResume,
+  hpCybersecurity,
+  doctorPortfolioImage,
+  artistPortfolioImage,
+  bio,
+  hamnaPortfolioImage,
+  englishProef,
+  legal,
 };
