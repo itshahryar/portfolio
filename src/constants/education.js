@@ -2,9 +2,17 @@ import {
   cui,
   pgc,
   dps,
+  numl,
 } from "../assets";
 
 export const educationData = [
+  {
+    school: "NUML University Islamabad",
+    level: "Masters of Science in Computer Science",
+    program: "MSCS",
+    year: "Sep 2026 - Present",
+    image: numl,
+  },
   {
     school: "Comsats University Islamabad",
     level: "Bachelors of Science in Computer Science",

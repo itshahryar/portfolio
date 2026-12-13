@@ -35,10 +35,10 @@ const About = () => {
 
           <div className="w-full bg-black-100 rounded-xl px-4 py-3 flex flex-col gap-1">
             <p className="text-white text-sm font-semibold">
-              Full-stack engineer & AI solution architect
+              Full-Stack & AI Engineer
             </p>
             <p className="text-secondary text-xs leading-relaxed">
-              Building scalable <span className="text-[#915EFF]">web applications</span> with <span className="text-[#915EFF]">AI</span> integration, focused on performance, efficiency, and measurable impact.
+              Building scalable <span className="text-[#915EFF]">web</span> and <span className="text-[#915EFF]">mobile</span> applications, intelligent <span className="text-[#915EFF]">chatbots</span> and <span className="text-[#915EFF]">AI integrations</span>, focused on performance, efficiency and real-world impact.
             </p>
           </div>
         </motion.div>
@@ -58,26 +58,22 @@ const About = () => {
           </p>
 
           <h2 className="text-white text-xl md:text-2xl lg:text-3xl font-bold tracking-tight mt-2">
-            <span className="text-[#915EFF]">Web</span>, <span className="text-[#915EFF]">AI</span>-powered products.
+            Building <span className="text-[#915EFF]">Software.</span> Integrating <span className="text-[#915EFF]">Intelligence.</span>
           </h2>
 
           <div className="mt-4 space-y-3 text-secondary text-[14px] md:text-[15px] leading-[24px] max-w-2xl py-4">
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
                 <span className="w-2 h-2 rounded-full bg-[#915EFF] mt-2 flex-shrink-0"></span>
-                <span><span className="text-[#915EFF]">Software Eng. (SE)</span> and <span className="text-[#915EFF]">Full-Stack Developer</span> specializing in MERN, Next.js, and FastAPI.</span>
+                <span><span className="text-[#915EFF]">Software Engineer</span> & <span className="text-[#915EFF]">Full-Stack Developer</span> focused on building scalable and user-friendly full-stack (web & mobile) applications.</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-2 h-2 rounded-full bg-[#915EFF] mt-2 flex-shrink-0"></span>
-                <span>Also <span className="text-[#915EFF]">Frontend AI Engineer Intern</span> focused on building modern AI-powered applications and intelligent user experiences.</span>
+                <span>Experienced in <span className="text-[#915EFF]">AI Integration</span>, including <span className="text-[#915EFF]">LLM & RAG</span>, chatbots and <span className="text-[#915EFF]">agentic AI</span> workflows.</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-2 h-2 rounded-full bg-[#915EFF] mt-2 flex-shrink-0"></span>
-                <span>Passionate about <span className="text-[#915EFF]">AI-driven</span> problem solving and continuously <span className="text-[#915EFF]">exploring</span> modern AI technologies, including <span className="text-[#915EFF]">LLMs</span> and <span className="text-[#915EFF]">RAG</span> systems.</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="w-2 h-2 rounded-full bg-[#915EFF] mt-2 flex-shrink-0"></span>
-                <span>Earned a <span className="text-[#915EFF]">BSCS</span> degree from <span className="text-[#915EFF]">COMSATS University Islamabad</span>, Pakistan, in 2025.</span>
+                <span><span className="text-[#915EFF]">BSCS</span>, COMSATS (2025) | <span className="text-[#915EFF]">MSCS</span>, NUML (Ongoing)</span>
               </li>
             </ul>
           </div>

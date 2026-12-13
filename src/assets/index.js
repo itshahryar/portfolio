@@ -68,6 +68,7 @@ import dps from "./education/dps.png";
 import pgc from "./education/pgc.png";
 import cui from "./education/cui.jpg";
 import cuiNobg from "./education/cui-nobg.png";
+import numl from "./education/numl logo.png";
 
 export {
   next,
@@ -117,6 +118,7 @@ export {
   pgc,
   cui,
   cuiNobg,
+  numl,
   careerCoach,
   finance,
   portusx,
