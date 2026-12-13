@@ -16,7 +16,7 @@ const socialLinks = [
   {
     icon: FaInstagram,
     label: "Instagram",
-    href: "https://www.instagram.com/its._shahryar",
+    href: "https://www.instagram.com/shahryar.ig/",
   },
   {
     icon: FaFacebook,
