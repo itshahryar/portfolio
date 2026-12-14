@@ -1,6 +1,21 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-import { About, Contact, Experience, Feedbacks, Hero, Navbar, Tech, Works, StarsCanvas, Certifications, Education, Footer, Exp,Wrk,ProjectDetails, Chatbot, Services, Skills, QuickLinks } from "./components";
+import {
+  About,
+  Contact,
+  Experience,
+  Hero,
+  Navbar,
+  Works,
+  Certifications,
+  Education,
+  Footer,
+  Exp,
+  Wrk,
+  ProjectDetails,
+  Skills,
+  QuickLinks,
+} from "./components";
 import ScrollToTop from './components/ScrollToTop';
 import RouteLoader from './components/RouteLoader';
 
@@ -25,9 +40,7 @@ const App = () => {
               <Education />
               <QuickLinks />
               <Contact />
-              {/* <StarsCanvas /> */}
               <Footer />
-              {/* <Chatbot /> */}
             </div>
           }
         />
@@ -42,7 +55,6 @@ const App = () => {
               </div>
               <Experience />
               <Footer />
-              {/* <Chatbot /> */}
             </div>
           }
         />
@@ -57,24 +69,9 @@ const App = () => {
               </div>
               <Works />
               <Footer />
-              {/* <Chatbot /> */}
             </div>
           }
         />
-
-        {/* Services Page */}
-        {/* <Route
-          path="/services"
-          element={
-            <div className="relative z-0 bg-primary">
-              <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
-                <Navbar />
-              </div>
-              <Services />
-              <Footer />
-            </div>
-          }
-        /> */}
 
         {/* Skills Page */}
         <Route
@@ -86,7 +83,6 @@ const App = () => {
               </div>
               <Skills />
               <Footer />
-              {/* <Chatbot /> */}
             </div>
           }
         />
@@ -100,7 +96,6 @@ const App = () => {
               </div>
               <ProjectDetails />
               <Footer />
-              {/* <Chatbot /> */}
             </div>
           }
         />
@@ -115,7 +110,6 @@ const App = () => {
               </div>
               <Certifications />
               <Footer />
-              {/* <Chatbot /> */}
             </div>
           }
         />

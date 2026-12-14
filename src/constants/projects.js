@@ -1,6 +1,4 @@
 import {
-  jobit,
-  flood,
   legal,
   aiCareerCover,
   financeCover,
