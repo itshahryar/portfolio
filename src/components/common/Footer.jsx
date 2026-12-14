@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaEnvelope } from 'react-icons/fa';
-import logo from "../assets/logo2.png";
-import { socialLinks } from "../constants";
+import logo from "../../assets/logo2.png";
+import { socialLinks } from "../../constants";
 
 const Footer = () => {
   return (

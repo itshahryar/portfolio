@@ -2,7 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { projects } from "../../constants";
 import { motion } from "framer-motion";
-import ProjectCard from "../../components/ProjectCard";
+import ProjectCard from "../projects/ProjectCard";
 
 const Wrk = () => {
   const navigate = useNavigate();

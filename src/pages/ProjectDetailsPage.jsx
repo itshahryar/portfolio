@@ -10,7 +10,7 @@ import {
   FaChevronLeft,
   FaChevronRight,
 } from "react-icons/fa";
-import { projects } from "../../constants";
+import { projects } from "../constants";
 
 const renderHighlightedText = (text) => {
   if (!text) return text;

@@ -1,31 +1,29 @@
-import Hero from "./Hero";
-import Navbar from "./Navbar";
-import About from "./About";
-import Experience from "./Experience";
-import Works from "./Works";
-import Contact from "./Contact";
-import Certifications from "./Certifications";
-import Education from "./Education";
-import Footer from "./Footer";
-import Exp from "../pages/home/Exp";
-import Wrk from "../pages/home/Wrk";
-import ProjectDetails from "../pages/project/ProjectDetails";
-import Skills from "./Skills";
-import QuickLinks from "./QuickLinks";
+import Navbar from "./common/Navbar";
+import Footer from "./common/Footer";
+import RouteLoader from "./common/RouteLoader";
+import ScrollToTop from "./common/ScrollToTop";
+
+import Hero from "./home/Hero";
+import About from "./home/About";
+import HomeExperience from "./home/HomeExperience";
+import HomeProjects from "./home/HomeProjects";
+import Education from "./home/Education";
+import QuickLinks from "./home/QuickLinks";
+import Contact from "./home/Contact";
+
+import ProjectCard from "./projects/ProjectCard";
 
 export {
-  Hero,
   Navbar,
-  About,
-  Experience,
-  Works,
-  Contact,
-  Certifications,
-  Education,
   Footer,
-  Skills,
+  RouteLoader,
+  ScrollToTop,
+  Hero,
+  About,
+  HomeExperience,
+  HomeProjects,
+  Education,
   QuickLinks,
-  Exp,
-  Wrk,
-  ProjectDetails,
+  Contact,
+  ProjectCard,
 };

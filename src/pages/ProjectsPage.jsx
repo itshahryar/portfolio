@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
-import ProjectCard from "./ProjectCard";
+import ProjectCard from "../components/projects/ProjectCard";
 
 const Works = () => {
   return (

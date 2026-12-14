@@ -3,8 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaDownload } from "react-icons/fa";
 
-import { creator } from "../assets";
-import { SectionWrapper } from "../hoc";
+import { creator } from "../../assets";
+import { SectionWrapper } from "../../hoc";
 
 const About = () => {
   const navigate = useNavigate();

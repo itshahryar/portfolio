@@ -2,7 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
-import { quickLinks } from "../constants";
+import { quickLinks } from "../../constants";
 
 const QuickLinks = () => {
   const navigate = useNavigate();

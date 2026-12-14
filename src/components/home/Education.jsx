@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { educationData } from "../constants";
+import { educationData } from "../../constants";
 
 const Education = () => {
   return (
