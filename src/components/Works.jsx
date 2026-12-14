@@ -8,7 +8,7 @@ const Works = () => {
     <>
       <div className="mt-5">
         <p className="text-secondary uppercase text-sm tracking-wider">My work</p>
-        <h2 className="text-white text-3xl font-bold">Projects.</h2>
+        <h2 className="text-white text-3xl font-bold mt-1">Projects.</h2>
         <p className="mt-3 text-secondary text-[16px] max-w-2xl leading-relaxed">
           Real-world work across AI systems, chatbots, web and mobile apps, and UI/UX designs.
         </p>
