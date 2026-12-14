@@ -1,30 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { SectionWrapper } from "../hoc";
-import { technologies } from "../constants";
-
-const previewGroups = [
-  {
-    title: "Frontend & UI",
-    techNames: ["Next JS", "React Native", "Tailwind CSS", "Shadcn UI"],
-  },
-  {
-    title: "Backend & Data",
-    techNames: ["Node JS", "MongoDB", "Prisma"],
-  },
-  {
-    title: "AI & ML",
-    techNames: ["Ai", "Gemini"],
-  },
-  {
-    title: "Computer Vision",
-    techNames: ["Yolo", "CV"],
-  },
-  {
-    title: "Tools",
-    techNames: ["git", "Postman", "figma"],
-  },
-];
+import { technologies, techPreviewGroups } from "../constants";
 
 const Tech = () => {
   const navigate = useNavigate();
@@ -41,7 +18,7 @@ const Tech = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        {previewGroups.map((group) => {
+        {techPreviewGroups.map((group) => {
           const groupTechs = technologies
             .filter((t) => group.techNames.includes(t.name))
             .slice(0, 2); // show 2 skills per category

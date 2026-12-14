@@ -128,3 +128,26 @@ export const technologies = [
     name: "SQL Workbench",
   },
 ];
+
+export const techPreviewGroups = [
+  {
+    title: "Frontend & UI",
+    techNames: ["Next JS", "React Native", "Tailwind CSS", "Shadcn UI"],
+  },
+  {
+    title: "Backend & Data",
+    techNames: ["Node JS", "MongoDB", "Prisma"],
+  },
+  {
+    title: "AI & ML",
+    techNames: ["Ai", "Gemini"],
+  },
+  {
+    title: "Computer Vision",
+    techNames: ["Yolo", "CV"],
+  },
+  {
+    title: "Tools",
+    techNames: ["git", "Postman", "figma"],
+  },
+];

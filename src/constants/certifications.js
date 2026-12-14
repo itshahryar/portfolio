@@ -138,3 +138,30 @@ export const certifications = [
     downloadTo: "/certificates/recommendation-2.pdf"
   },
 ];
+
+export const companyLogos = [
+  { name: "Microsoft", logo: "/logos/microsoft.png" },
+  { name: "HP", logo: "/logos/hp.png" },
+  { name: "UNICEF", logo: "/logos/unicef.png" },
+  { name: "Google Developers", logo: "/logos/google-developers.png" },
+  { name: "UN Women", logo: "/logos/un-women.png" },
+  { name: "OpenLearn", logo: "/logos/open.png" },
+  { name: "COMSATS", logo: "/logos/cui-nobg.png" },
+];
+
+export const certificationCategories = [
+  { key: "All", label: "All" },
+  { key: "experience", label: "Experience Letters" },
+  { key: "workshop", label: "Workshops" },
+  { key: "credential", label: "Credentials" },
+  { key: "social-impact", label: "Social Impact" },
+  { key: "language", label: "Language" },
+];
+
+export const certificationGroupLabels = {
+  experience: "Experience Letters",
+  workshop: "Workshops & Bootcamps",
+  credential: "Credentials & Learnings",
+  "social-impact": "Social Impact & Awareness",
+  language: "Language Proficiency",
+};

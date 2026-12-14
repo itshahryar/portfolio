@@ -1,22 +1,8 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FaCertificate, FaCode, FaArrowRight } from "react-icons/fa";
-
-const quickLinks = [
-  {
-    icon: FaCertificate,
-    title: "Credentials & Certifications",
-    description: "Academic credentials, certifications, experience letters, workshops, and recommendation letters for admissions and scholarships.",
-    path: "/certifications",
-  },
-  {
-    icon: FaCode,
-    title: "Expertise",
-    description: "Web development, app development, AI integrations, agentic workflows, LLM RAG, and computer vision.",
-    path: "/skills",
-  },
-];
+import { FaArrowRight } from "react-icons/fa";
+import { quickLinks } from "../constants";
 
 const QuickLinks = () => {
   const navigate = useNavigate();

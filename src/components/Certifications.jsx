@@ -1,21 +1,15 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { certifications } from "../constants";
+import {
+  certifications,
+  companyLogos,
+  certificationCategories,
+  certificationGroupLabels,
+} from "../constants";
 import { FaDownload, FaBuilding, FaCalendarAlt } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
-
-// ── Company logos slider ──────────────────────────────────────────────────
-const companyLogos = [
-  { name: "Microsoft", logo: "/logos/microsoft.png" },
-  { name: "HP", logo: "/logos/hp.png" },
-  { name: "UNICEF", logo: "/logos/unicef.png" },
-  { name: "Google Developers", logo: "/logos/google-developers.png" },
-  { name: "UN Women", logo: "/logos/un-women.png" },
-  { name: "OpenLearn", logo: "/logos/open.png" },
-  { name: "COMSATS", logo: "/logos/cui-nobg.png" },
-];
 
 const CompanyLogosSlider = () => (
   <div className="relative overflow-hidden py-5">
@@ -50,15 +44,6 @@ const CompanyLogosSlider = () => (
     </Swiper>
   </div>
 );
-
-const categories = [
-  { key: "All", label: "All" },
-  { key: "experience", label: "Experience Letters" },
-  { key: "workshop", label: "Workshops" },
-  { key: "credential", label: "Credentials" },
-  { key: "social-impact", label: "Social Impact" },
-  { key: "language", label: "Language" },
-];
 
 // ── Card ──────────────────────────────────────────────────────────────────
 const CertificationCard = ({ title, date, issuedBy, image, downloadTo }) => {
@@ -149,14 +134,6 @@ const Certifications = () => {
     language: certifications.filter((c) => c.type === "language"),
   };
 
-  const groupLabels = {
-    experience: "Experience Letters",
-    workshop: "Workshops & Bootcamps",
-    credential: "Credentials & Learnings",
-    "social-impact": "Social Impact & Awareness",
-    language: "Language Proficiency",
-  };
-
   return (
     <section className="bg-transparent pt-[120px] pb-20">
       <div className="px-6 sm:px-16 max-w-7xl mx-auto">
@@ -184,7 +161,7 @@ const Certifications = () => {
 
         {/* ── Clean Filter Pills ────────────────── */}
         <div className="flex flex-wrap gap-2 mb-8">
-          {categories.map(({ key, label }) => {
+          {certificationCategories.map(({ key, label }) => {
             const isActive = activeFilter === key;
             const count =
               key === "All"
@@ -234,7 +211,7 @@ const Certifications = () => {
             if (!items.length) return null;
             return (
               <div key={key}>
-                <SectionDivider title={groupLabels[key]} />
+                <SectionDivider title={certificationGroupLabels[key]} />
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {items.map((cert, i) => (
                     <CertificationCard key={`${key}-${i}`} {...cert} />

@@ -1,14 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import logo from "../assets/logo2.png";
-
-const navLinks = [
-  { label: "Home",        to: "/",               key: "Home" },
-  { label: "Experience",  to: "/experience",     key: "Experience" },
-  { label: "Expertise",   to: "/skills",         key: "Skills" },
-  { label: "Projects",    to: "/projects",       key: "Works" },
-  { label: "Credentials", to: "/certifications", key: "Certifications" },
-];
+import { navLinks } from "../constants";
 
 const Navbar = () => {
   const [active, setActive]   = useState("");

@@ -1,29 +1,7 @@
 import React from 'react';
-import { FaInstagram, FaFacebook, FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaEnvelope } from 'react-icons/fa';
 import logo from "../assets/logo2.png";
-
-const socialLinks = [
-  {
-    icon: FaLinkedin,
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/muhammad-shahryar-amjad-270185364/",
-  },
-  {
-    icon: FaGithub,
-    label: "GitHub",
-    href: "https://github.com/itshahryar",
-  },
-  {
-    icon: FaInstagram,
-    label: "Instagram",
-    href: "https://www.instagram.com/shahryar.ig/",
-  },
-  {
-    icon: FaFacebook,
-    label: "Facebook",
-    href: "https://www.facebook.com/share/1Ao4ESuB99/",
-  },
-];
+import { socialLinks } from "../constants";
 
 const Footer = () => {
   return (
