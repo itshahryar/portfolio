@@ -2,20 +2,26 @@ import {
   jobit,
   flood,
   legal,
-  careerCoach,
-  finance,
+  aiCareerCover,
+  financeCover,
   carrent,
   bio,
   doctorPortfolioImage,
   artistPortfolioImage,
   hamnaPortfolioImage,
+  portfolioCover,
+  fypCoverImage,
+  fypPpe1,
+  floodAwareCover,
   hci,
 } from "../assets";
 
 export const projects = [
   {
     id: "safesiteplus",
-    name: "👷‍♂️ FYP - SafeSitePlus",
+    name: "FYP - SafeSitePlus",
+    shortDescription:
+      "AI-driven construction safety platform for PPE compliance monitoring, incident detection, and prioritized alerts.",
     description:
       "SafeSitePlus is an **AI-driven** construction safety platform that helps supervisors **detect incidents early**, monitor **PPE compliance**, and respond faster through **prioritized alerts**. It combines **computer vision**, guided reporting, and policy-aware assistance to improve on-site safety operations.",
     tags: [
@@ -76,7 +82,8 @@ export const projects = [
         color: "orange-text-gradient",
       },
     ],
-    image: jobit,
+    image: fypCoverImage,
+    cardImages: [fypCoverImage, fypPpe1],
     source_code_link: "https://github.com/Zamin-Raza/SafeSitePlus",
     isLive: false,
     type: "academic",
@@ -124,7 +131,9 @@ export const projects = [
   },
   {
     id: "floodaware",
-    name: "🌊 FloodAware",
+    name: "FloodAware",
+    shortDescription:
+      "AI prototype for early flood-risk assessment and preparedness guidance using terrain images or coordinates.",
     description:
       "FloodAware is a prototype **AI system** for early **flood-risk assessment**. Users can upload images or provide coordinates to receive **risk insights** and **preparedness guidance**, making flood intelligence more accessible for communities and response teams.",
     tags: [
@@ -149,7 +158,7 @@ export const projects = [
         color: "cyan-text-gradient",
       },
     ],
-    image: flood,
+    image: floodAwareCover,
     source_code_link: "https://github.com/itshahryar/flood-risk-frontend/",
     isLive: false,
     type: "solo",
@@ -192,7 +201,9 @@ export const projects = [
   },
   {
     id: "legal-chatbot",
-    name: "𝐋𝐋𝐌-𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐋𝐞𝐠𝐚𝐥 𝐂𝐡𝐚𝐭𝐛𝐨𝐭",
+    name: "LLM-Powered Legal Chatbot",
+    shortDescription:
+      "Full-stack RAG legal chatbot that searches case law by meaning using natural language queries.",
     description:
       "A **full-stack** Legal LLM chatbot that lets you **search legal case** using **natural language** and instantly find the most **relevant case law**. Built on a **RAG pipeline** — documents are **chunked**, **embedded**, and stored in **Pinecone**. At query time, your question is matched by **meaning**, not by exact words.",
     tags: [
@@ -262,7 +273,9 @@ export const projects = [
   },
   {
     id: "aicareercoach",
-    name: "🚀 AI Career Coach",
+    name: "AI Career Coach",
+    shortDescription:
+      "Job-readiness platform for resume building, tailored cover letters, and AI-powered interview practice.",
     description:
       "AI Career Coach is a **job-readiness platform** that supports **resume building**, **personalized cover letter generation**, and **interview practice** with **AI feedback**. It also offers practical career insights to help users make better next-step decisions.",
     tags: [
@@ -303,7 +316,7 @@ export const projects = [
         color: "black-text-gradient",
       },
     ],
-    image: careerCoach,
+    image: aiCareerCover,
     source_code_link: "https://github.com/itshahryar/Mern-ai-career-coach",
     isLive: false,
     type: "solo",
@@ -350,7 +363,9 @@ export const projects = [
   },
   {
     id: "aifinanceplatform",
-    name: "📈 AI Finance Platform",
+    name: "AI Finance Platform",
+    shortDescription:
+      "Full-stack finance platform combining account management with AI-assisted insights and automated tracking.",
     description:
       "A **full-stack** finance platform that combines **secure account management** with **AI-assisted insights**, **analytics**, and **automation**. It is built to make financial tracking and decision-making clearer, faster, and more reliable.",
     tags: [
@@ -387,7 +402,7 @@ export const projects = [
         color: "green-text-gradient",
       },
     ],
-    image: finance,
+    image: financeCover,
     source_code_link: "https://github.com/itshahryar/next-ai-finance",
     isLive: false,
     type: "solo",
@@ -432,7 +447,9 @@ export const projects = [
   },
   {
     id: "mernreal-estate",
-    name: "🏘️ MERN Real-Estate",
+    name: "MERN Real-Estate",
+    shortDescription:
+      "Full-stack real estate marketplace for buying, selling, and renting properties with clean listing discovery.",
     description:
       "SherryEstate is a **full-stack real estate application** for buying, selling, and renting properties. It focuses on **intuitive property discovery**, clean listing management, and reliable backend workflows with **Firebase** and **MongoDB integration**.",
     tags: [
@@ -502,7 +519,9 @@ export const projects = [
   },
   {
     id: "proteoaging-oocytes",
-    name: "🧬 ProteoAging-Oocytes",
+    name: "ProteoAging-Oocytes",
+    shortDescription:
+      "Bioinformatics platform helping researchers analyze gene expression and DEGs via interactive visualizations.",
     description:
       "A **client-focused bioinformatics platform** that helps students and researchers **analyze gene expression** and interpret **DEGs** through **interactive visualizations** and **structured data exploration**. The UI is designed to make complex biological analysis more approachable.",
     tags: [
@@ -556,174 +575,91 @@ export const projects = [
     }
   },
   {
-    id: "doctor-portfolio",
-    name: "🩺 Portfolio Website",
+    id: "client-portfolios",
+    name: "Portfolio Websites",
+    shortDescription:
+      "Custom responsive portfolio websites crafted for a medical professional, a digital artist, and a graphic designer.",
     description:
-      "A professional portfolio website for a medical client, designed to present **credentials**, **services**, and **achievements** with **trust-focused content flow** and **responsive UI**.",
+      "A collection of **three custom portfolio websites** built for a **medical professional**, a **digital artist**, and a **graphic designer**. Each site is tailored to its owner's domain—balancing **trust-focused storytelling**, **visual-first galleries**, and **responsive performance**.",
     tags: [
       { name: "React", color: "cyan-text-gradient" },
+      { name: "Next.js", color: "blue-text-gradient" },
       { name: "Vite", color: "blue-text-gradient" },
       { name: "Tailwind CSS", color: "pink-text-gradient" },
-      { name: "ESLint", color: "red-text-gradient" },
+      { name: "JavaScript", color: "yellow-text-gradient" },
       { name: "Responsive Design", color: "green-text-gradient" },
-      { name: "GitHub", color: "black-text-gradient" }
+      { name: "UI/UX", color: "orange-text-gradient" }
     ],
-    image: doctorPortfolioImage,
-    source_code_link: "https://github.com/itshahryar/doctor-portfolio",
-    isLive: true,
-    liveLink: "https://dr-ibtisam.vercel.app/",
+    image: portfolioCover,
+    isLive: false,
     type: "client-portfolio",
+    subProjects: [
+      {
+        title: "Medical Portfolio",
+        description:
+          "Trust-focused portfolio presenting clinical rotations, research publications, credentials, and achievements.",
+        image: doctorPortfolioImage,
+        source_code_link: "https://github.com/itshahryar/doctor-portfolio",
+        liveLink: "https://dr-ibtisam.vercel.app/"
+      },
+      {
+        title: "Digital Artist Portfolio",
+        description:
+          "Visual-first portfolio spotlighting illustration galleries, personal storytelling, and commission inquiries.",
+        image: artistPortfolioImage,
+        source_code_link: "https://github.com/itshahryar/Artist-portfolio",
+        liveLink: "https://artist-portfolio-azure.vercel.app/"
+      },
+      {
+        title: "Graphic Designer Portfolio",
+        description:
+          "Modern responsive portfolio showcasing design case studies, skills, experience, and client testimonials.",
+        image: hamnaPortfolioImage,
+        source_code_link: "https://github.com/itshahryar/client-portfolio",
+        liveLink: "https://hamnas-portfolio.vercel.app/"
+      }
+    ],
     details: {
-      problemIntro: "Medical students often struggle to create a **comprehensive digital presence** that showcases their academic journey, research work, and career aspirations effectively.",
+      problemIntro: "Professionals across **medicine, illustration, and graphic design** each need a digital presence tailored to their audience—generic templates rarely capture domain credibility or visual identity.",
       problemPoints: [
-        "**Difficulty presenting academic achievements** and clinical rotations",
-        "**Challenges organizing research projects** and publications",
-        "**Limited platform to showcase extracurricular activities** and leadership roles",
-        "**Need for professional networking** and residency application support"
+        "**Medical professionals** need structured presentation of clinical rotations, research, and academic credentials",
+        "**Digital artists** need distraction-free galleries and clear commission inquiry flows",
+        "**Graphic designers** need cohesive case-study hierarchy across desktop, tablet, and mobile",
+        "**Consistent performance** and responsive layouts without sacrificing custom branding"
       ],
-      solutionIntro: "A modern, responsive portfolio website that helps medical students document their journey, showcase achievements, and build a **professional network**.",
+      solutionIntro: "Designed and built **three bespoke, responsive portfolio websites**, each shaped around its client's industry, content structure, and conversion goals.",
       solutionPoints: [
-        "**Comprehensive academic profile** with grades and achievements",
-        "**Research projects and publications showcase**",
-        "**Clinical rotations** and hands-on experience documentation",
-        "**Extracurricular activities** and leadership roles display",
-        "**Professional networking** and contact integration"
+        "**Medical Portfolio:** Academic profile, research publications, clinical rotations, and networking links",
+        "**Artist Portfolio:** Visual-first artwork gallery, creative biography, testimonials, and commission inquiries",
+        "**Graphic Designer Portfolio:** Categorized project showcase, skills, experience timeline, and client contact",
+        "**Tailored visual hierarchy** and mobile-first responsiveness across all three builds"
       ],
-      scopeIntro: "A complete digital portfolio solution for medical students to track their progress, showcase achievements, and prepare for residency applications.",
+      scopeIntro: "End-to-end design and frontend development for three distinct client websites—from content architecture and UI design to deployment on Vercel.",
       scopePoints: [
-        "Academic profile with coursework and achievements",
-        "Research experience and publications showcase",
-        "Clinical rotations and practical experience documentation",
-        "Leadership roles and extracurricular activities",
-        "Skills and certifications presentation",
-        "Professional networking and career development tools"
+        "Domain-specific content architecture and storytelling",
+        "Responsive layouts built with React, Next.js, and Tailwind CSS",
+        "Custom galleries, timelines, and credential showcases",
+        "Commission and client inquiry contact flows",
+        "Performance optimization and Vercel deployment",
+        "Clean, maintainable component structure"
       ],
       tools: [
         { name: "VS Code", color: "blue-text-gradient" },
-        { name: "GitHub", color: "gray-text-gradient" }
+        { name: "GitHub", color: "gray-text-gradient" },
+        { name: "Vercel", color: "cyan-text-gradient" }
       ],
       images: [
         "/images/doctor-portfolio-home.jpg",
-        "/images/doctor-portfolio-academics.jpg",
-        "/images/doctor-portfolio-research.jpg",
-        "/images/doctor-portfolio-activities.jpg"
-      ]
-    }
-  },
-  {
-    id: "artist-portfolio",
-    name: "🎨 Portfolio Website",
-    description:
-      "A **visual-first portfolio** for a digital artist, crafted to spotlight **illustration work**, **personal storytelling**, and **commission-ready presentation** through a clean, responsive interface.",
-    tags: [
-      { name: "Responsive Design", color: "green-text-gradient" },
-      { name: "React", color: "cyan-text-gradient" },
-      { name: "Vite", color: "blue-text-gradient" },
-      { name: "Tailwind CSS", color: "pink-text-gradient" },
-      { name: "ESLint", color: "red-text-gradient" },
-      { name: "GitHub", color: "black-text-gradient" }
-    ],
-    image: artistPortfolioImage,
-    source_code_link: "https://github.com/itshahryar/Artist-portfolio",
-    isLive: true,
-    liveLink: "https://artist-portfolio-azure.vercel.app/",
-    type: "client-portfolio",
-    details: {
-      problemIntro: "Artists and creative professionals need a **visually striking platform** to showcase their work, tell their story, and connect with potential clients and collaborators.",
-      problemPoints: [
-        "**Difficulty creating an online presence** that matches artistic vision",
-        "**Challenges organizing and presenting** diverse creative works",
-        "**Limited platform for storytelling** and artistic expression",
-        "**Need for professional presentation** to attract commissions and clients"
-      ],
-      solutionIntro: "A visually engaging portfolio website that showcases artistic work, tells the artist's story, and provides a platform for **client connections**.",
-      solutionPoints: [
-        "**Visually striking gallery** for artwork and illustrations",
-        "**Storytelling sections** for artistic journey and inspiration",
-        "**Interactive portfolio** with smooth navigation",
-        "**Testimonials** from collectors and collaborators",
-        "**Contact and commission inquiry system**"
-      ],
-      scopeIntro: "A comprehensive digital showcase for artists to present their work, share their story, and connect with the art community.",
-      scopePoints: [
-        "Dynamic gallery with categorized artwork display",
-        "Artist biography and creative journey section",
-        "Featured works and collections showcase",
-        "Testimonials and client feedback integration",
-        "Contact and commission inquiry system",
-        "Responsive design optimized for visual content"
-      ],
-      tools: [
-        { name: "VS Code", color: "blue-text-gradient" },
-        { name: "GitHub", color: "gray-text-gradient" }
-      ],
-      images: [
         "/images/artist-portfolio-home.jpg",
-        "/images/artist-portfolio-gallery.jpg",
-        "/images/artist-portfolio-about.jpg",
-        "/images/artist-portfolio-contact.jpg"
-      ]
-    }
-  },
-  {
-    id: "graphic-designer-portfolio",
-    name: "🖌️ Portfolio Website",
-    description:
-      "A modern portfolio website for a graphic designer, structured to showcase **projects**, **skills**, and **experience** with a consistent **visual hierarchy** across desktop, tablet, and mobile.",
-    tags: [
-      { name: "Next.js", color: "blue-text-gradient" },
-      { name: "JavaScript", color: "yellow-text-gradient" },
-      { name: "Tailwind CSS", color: "pink-text-gradient" },
-      { name: "Responsive Design", color: "green-text-gradient" },
-      { name: "UI/UX", color: "orange-text-gradient" },
-      { name: "Portfolio", color: "cyan-text-gradient" },
-      { name: "GitHub", color: "black-text-gradient" }
-    ],
-    image: hamnaPortfolioImage,
-    source_code_link: "https://github.com/itshahryar/client-portfolio",
-    isLive: true,
-    liveLink: "https://hamnas-portfolio.vercel.app/",
-    type: "client-portfolio",
-    details: {
-      problemIntro: "Graphic designers need a **visually compelling portfolio** to showcase their creative work, attract clients, and demonstrate their design capabilities effectively.",
-      problemPoints: [
-        "**Difficulty creating a portfolio** that reflects design skills",
-        "**Challenges organizing diverse design projects** cohesively",
-        "**Limited platform to showcase creative process** and results",
-        "**Need for professional presentation** to attract quality clients"
-      ],
-      solutionIntro: "A modern, responsive portfolio website that showcases graphic design work, skills, and experience in a **visually compelling format**.",
-      solutionPoints: [
-        "**Clean, modern design** that highlights creative work",
-        "**Project showcase** with detailed case studies",
-        "**Skills and services presentation**",
-        "**Professional experience and education sections**",
-        "**Client testimonials** and contact integration"
-      ],
-      scopeIntro: "A comprehensive digital portfolio for graphic designers to present their work, attract clients, and establish their professional brand.",
-      scopePoints: [
-        "Dynamic project gallery with categorized work",
-        "Skills and design tools showcase",
-        "Professional experience and education timeline",
-        "Services and capabilities presentation",
-        "Client testimonials and success stories",
-        "Contact and inquiry system"
-      ],
-      tools: [
-        { name: "VS Code", color: "blue-text-gradient" },
-        { name: "GitHub", color: "gray-text-gradient" }
-      ],
-      images: [
-        "/images/graphic-designer-home.jpg",
-        "/images/graphic-designer-projects.jpg",
-        "/images/graphic-designer-skills.jpg",
-        "/images/graphic-designer-contact.jpg"
+        "/images/graphic-designer-home.jpg"
       ]
     }
   },
   {
     id: "mealmentor-ui",
     name: "MealMentor - UI",
+    shortDescription:
+      "UI/UX concept simplifying meal planning for busy parents with personalized recipes and grocery flows.",
     description:
       "MealMentor is a **UI/UX concept** focused on reducing **meal-planning friction** for busy parents through **personalized recipes**, **dietary-aware recommendations**, **grocery planning**, and guided cooking flows.",
     tags: [

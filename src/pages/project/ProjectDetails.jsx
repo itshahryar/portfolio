@@ -126,12 +126,12 @@ const ProjectDetails = () => {
           transition={{ duration: 0.4, delay: 0.06 }}
           className="bg-tertiary/90 backdrop-blur-sm rounded-xl border border-purple-500/25 overflow-hidden shadow-lg shadow-black/20"
         >
-          <div className="relative w-full h-[230px] overflow-hidden rounded-xl">
+          <div className="relative w-full h-[230px] overflow-hidden rounded-xl bg-[#0b0818] flex items-center justify-center">
             {project.image ? (
               <img
                 src={project.image}
                 alt={project.name}
-                className="w-full h-full object-cover rounded-xl"
+                className="w-full h-full object-contain rounded-xl"
               />
             ) : (
               <div className="flex h-full items-center justify-center text-secondary text-xs">
@@ -160,6 +160,70 @@ const ProjectDetails = () => {
 
       {/* —— Breakdown sections —— */}
       <div ref={breakdownRef} className="scroll-mt-28 space-y-10 md:space-y-12">
+        {project.subProjects && project.subProjects.length > 0 && (
+          <div>
+            <div className="text-center max-w-xl mx-auto mb-6">
+              <p className="text-secondary uppercase text-xs tracking-[0.22em]">
+                Included builds
+              </p>
+              <h2 className="text-white text-xl md:text-2xl font-bold mt-2">
+                Websites in this collection
+              </h2>
+              <div className="w-12 h-0.5 bg-gradient-to-r from-transparent via-purple-500 to-transparent mx-auto mt-3" />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {project.subProjects.map((sub, idx) => (
+                <motion.article
+                  key={idx}
+                  initial={fadeUp.initial}
+                  animate={fadeUp.animate}
+                  transition={{ duration: 0.4, delay: idx * 0.06 }}
+                  className="rounded-xl border border-purple-500/20 bg-tertiary/80 overflow-hidden flex flex-col"
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#0b0818] flex items-center justify-center">
+                    <img
+                      src={sub.image}
+                      alt={sub.title}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <div className="p-4 flex flex-col flex-1">
+                    <h3 className="text-white text-base font-semibold">
+                      {sub.title}
+                    </h3>
+                    <p className="text-secondary text-xs leading-relaxed mt-1.5 flex-1">
+                      {sub.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mt-4">
+                      {sub.liveLink && (
+                        <a
+                          href={sub.liveLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600/90 hover:bg-purple-600 text-white text-xs font-medium transition-colors"
+                        >
+                          <FaExternalLinkAlt className="text-[10px]" /> Live demo
+                        </a>
+                      )}
+                      {sub.source_code_link && (
+                        <a
+                          href={sub.source_code_link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-purple-400/40 text-purple-200 hover:bg-purple-500/10 text-xs font-medium transition-colors"
+                        >
+                          <FaGithub className="text-[11px]" /> Repository
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="text-center max-w-xl mx-auto">
           <p className="text-secondary uppercase text-xs tracking-[0.22em]">
             Deep dive

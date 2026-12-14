@@ -48,6 +48,12 @@ import doctorPortfolioImage from "./projects/doctorPortfolioImage.png";
 import artistPortfolioImage from "./projects/artistPortfolioImage.png";
 import bio from "./projects/bio.png";
 import hamnaPortfolioImage from "./projects/hamnaPortfolioImage.png";
+import portfolioCover from "./projects/portfolio_cover.jpg";
+import fypCoverImage from "./projects/fyp/fyp_cover_image.jpeg";
+import fypPpe1 from "./projects/fyp/ppe1.jpg";
+import floodAwareCover from "./projects/floodAware/floodAware_cover.jpeg";
+import aiCareerCover from "./projects/career/ai_career_cover.jpeg";
+import financeCover from "./projects/finance/finance_cover.jpeg";
 import legal from "./projects/legal.png";
 
 import v3_letter from "./certifications/v3_letter.jpeg";
@@ -134,6 +140,12 @@ export {
   artistPortfolioImage,
   bio,
   hamnaPortfolioImage,
+  portfolioCover,
+  fypCoverImage,
+  fypPpe1,
+  floodAwareCover,
+  aiCareerCover,
+  financeCover,
   englishProef,
   legal,
 };
