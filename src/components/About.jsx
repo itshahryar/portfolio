@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaDownload } from "react-icons/fa";
 
-import { styles } from "../style";
 import { creator } from "../assets";
 import { SectionWrapper } from "../hoc";
 
@@ -13,76 +12,110 @@ const About = () => {
   const handleCollaborateClick = (e) => {
     e.preventDefault();
     navigate("/", { state: { scrollTo: "contact" } });
+    setTimeout(() => {
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
   };
 
   return (
-    <section className="mt-4 lg:mt-12">
-      <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
-        {/* Left card */}
+    <section className="py-10 lg:py-16">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        {/* ── Left: Clean Portrait Frame ──────────── */}
         <motion.div
           initial={{ opacity: 0, x: -16 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45 }}
-          className="w-full max-w-sm bg-tertiary rounded-2xl border border-purple-500/15 shadow-lg px-6 py-7 flex flex-col items-center"
+          className="lg:col-span-5 flex justify-center lg:justify-start"
         >
-          <div className="w-full aspect-[4.5/5] rounded-xl bg-black-100 flex items-center justify-center mb-4 overflow-hidden">
+          <div className="relative w-full max-w-sm aspect-[4/4.6] rounded-2xl overflow-hidden bg-[#100d25]/80 border border-white/[0.08] shadow-2xl shadow-black/40">
             <img
               src={creator}
-              alt="Shahryar illustration"
-              className="w-3/4 h-auto object-contain opacity-90"
+              alt="Shahryar Amjad"
+              className="w-full h-full object-cover object-top"
             />
-          </div>
-
-          <div className="w-full bg-black-100 rounded-xl px-4 py-3 flex flex-col gap-1">
-            <p className="text-white text-sm font-semibold">
-              Full-Stack & AI Engineer
-            </p>
-            <p className="text-secondary text-xs leading-relaxed">
-              Building scalable <span className="text-[#915EFF]">web</span> and <span className="text-[#915EFF]">mobile</span> applications, intelligent <span className="text-[#915EFF]">chatbots</span> and <span className="text-[#915EFF]">AI integrations</span>, focused on performance, efficiency and real-world impact.
-            </p>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#050816]/70 via-transparent to-transparent pointer-events-none" />
           </div>
         </motion.div>
 
-        {/* Right content */}
+        {/* ── Right: Editorial Bio & Actions ──────── */}
         <motion.div
           initial={{ opacity: 0, x: 16 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, delay: 0.05 }}
-          className="flex-1"
+          className="lg:col-span-7"
         >
-          <p
-            className={`${styles.sectionSubText} font-mono tracking-[0.25em] text-xs`}
-          >
-            ABOUT THE ENGINEER
+          <p className="text-secondary uppercase text-sm tracking-wider">
+            About the Engineer
           </p>
 
-          <h2 className="text-white text-xl md:text-2xl lg:text-3xl font-bold tracking-tight mt-2">
-            Building <span className="text-[#915EFF]">Software.</span> Integrating <span className="text-[#915EFF]">Intelligence.</span>
+          <h2 className="text-white text-2xl sm:text-3xl font-bold tracking-tight mt-1">
+            Building software that scales and thinks.
           </h2>
 
-          <div className="mt-4 space-y-3 text-secondary text-[14px] md:text-[15px] leading-[24px] max-w-2xl py-4">
-            <ul className="space-y-3">
-              <li className="flex items-start gap-3">
-                <span className="w-2 h-2 rounded-full bg-[#915EFF] mt-2 flex-shrink-0"></span>
-                <span><span className="text-[#915EFF]">Software Engineer</span> & <span className="text-[#915EFF]">Full-Stack Developer</span> focused on building scalable and user-friendly full-stack (web & mobile) applications.</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="w-2 h-2 rounded-full bg-[#915EFF] mt-2 flex-shrink-0"></span>
-                <span>Experienced in <span className="text-[#915EFF]">AI Integration</span>, including <span className="text-[#915EFF]">LLM & RAG</span>, chatbots and <span className="text-[#915EFF]">agentic AI</span> workflows.</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="w-2 h-2 rounded-full bg-[#915EFF] mt-2 flex-shrink-0"></span>
-                <span><span className="text-[#915EFF]">BSCS</span>, COMSATS (2025) | <span className="text-[#915EFF]">MSCS</span>, NUML (Ongoing)</span>
-              </li>
-            </ul>
+          <div className="mt-5 space-y-4 text-secondary text-[15px] md:text-base leading-relaxed max-w-2xl">
+            <p>
+              I&apos;m a{" "}
+              <span className="text-[#a78bfa] font-medium">
+                Full-Stack &amp; AI Engineer
+              </span>{" "}
+              focused on building reliable{" "}
+              <span className="text-[#a78bfa] font-medium">
+                web and mobile
+              </span>{" "}
+              applications. From responsive frontends to scalable backends, I
+              care about clean architecture and real-world performance.
+            </p>
+            <p>
+              Alongside product engineering, I integrate{" "}
+              <span className="text-[#a78bfa] font-medium">
+                LLM &amp; RAG
+              </span>{" "}
+              pipelines, custom{" "}
+              <span className="text-[#a78bfa] font-medium">
+                chatbots
+              </span>
+              , and{" "}
+              <span className="text-[#a78bfa] font-medium">
+                agentic AI workflows
+              </span>{" "}
+              into everyday software.
+            </p>
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          {/* Meta Row */}
+          <div className="mt-7 pt-6 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-secondary/70 font-medium">
+                Education
+              </p>
+              <p className="text-white-100 text-sm font-medium mt-1.5">
+                BSCS, COMSATS (2025)
+              </p>
+              <p className="text-secondary text-xs mt-0.5">
+                MSCS, NUML (Ongoing)
+              </p>
+            </div>
+
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-secondary/70 font-medium">
+                Core Focus
+              </p>
+              <p className="text-white-100 text-sm font-medium mt-1.5">
+                Web, Mobile &amp; AI Systems
+              </p>
+              <p className="text-secondary text-xs mt-0.5">
+                Architecture, Automation &amp; Delivery
+              </p>
+            </div>
+          </div>
+
+          {/* Consistent Pill Actions */}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               to="/projects"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-white text-black text-sm font-semibold shadow hover:shadow-md hover:bg-white/90 transition-all"
+              className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-white text-black text-xs font-semibold shadow hover:shadow-md hover:bg-white/90 transition-all duration-200"
             >
               View all work
             </Link>
@@ -90,7 +123,7 @@ const About = () => {
             <button
               type="button"
               onClick={handleCollaborateClick}
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-purple-500/40 text-white text-sm font-semibold hover:bg-purple-500/10 transition-all"
+              className="inline-flex items-center justify-center px-6 py-2.5 rounded-full border border-white/15 hover:border-white/35 bg-white/[0.03] hover:bg-white/[0.07] text-white-100 hover:text-white text-xs font-medium transition-all duration-200"
             >
               Let&apos;s collaborate
             </button>
@@ -98,9 +131,9 @@ const About = () => {
             <a
               href="/Shahryar_Amjad_Resume.pdf"
               download="Shahryar_Amjad_Resume.pdf"
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-tertiary border border-white/15 hover:border-[#915EFF]/60 text-white-100 hover:text-white text-sm font-medium transition-all"
+              className="group inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-tertiary/90 hover:bg-[#1d1642] border border-white/15 hover:border-[#915EFF]/60 text-white-100 hover:text-white text-xs font-medium transition-all duration-200"
             >
-              <FaDownload className="text-xs text-[#a78bfa] transition-transform duration-200 group-hover:translate-y-0.5" />
+              <FaDownload className="text-[11px] text-[#a78bfa] transition-transform duration-200 group-hover:translate-y-0.5" />
               <span>Grab Resume</span>
             </a>
           </div>
@@ -111,4 +144,3 @@ const About = () => {
 };
 
 export default SectionWrapper(About, "about");
-
