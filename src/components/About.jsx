@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { FaDownload } from "react-icons/fa";
 
 import { styles } from "../style";
 import { creator } from "../assets";
@@ -93,6 +94,15 @@ const About = () => {
             >
               Let&apos;s collaborate
             </button>
+
+            <a
+              href="/Shahryar_Amjad_Resume.pdf"
+              download="Shahryar_Amjad_Resume.pdf"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-tertiary border border-white/15 hover:border-[#915EFF]/60 text-white-100 hover:text-white text-sm font-medium transition-all"
+            >
+              <FaDownload className="text-xs text-[#a78bfa] transition-transform duration-200 group-hover:translate-y-0.5" />
+              <span>Grab Resume</span>
+            </a>
           </div>
         </motion.div>
       </div>

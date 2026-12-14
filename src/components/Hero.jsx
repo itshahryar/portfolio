@@ -1,106 +1,111 @@
+import React from "react";
 import { motion } from "framer-motion";
-import { styles } from "../style";
+import { FaUser, FaChevronDown } from "react-icons/fa";
 
 const Hero = () => {
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <section className="relative w-full h-screen mx-auto">
-      <div className={`absolute inset-0 top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5`}>
-        <div className="flex flex-col justify-center items-center mt-5">
-          <div className="w-5 h-5 rounded-full bg-[#915EFF]" />
-          <div className="w-1 sm:h-80 h-40 violet-gradient" />
-        </div>
-
-        <div className="flex-1">
-          <h1 className={`${styles.heroHeadText} text-white`}>
-            Hi, I'm <span className="text-[#915EFF]">Shahryar</span>
-          </h1>
-
-          <p className="mt-2 text-white text-[14px] sm:text-[10px] lg:text-lg italic mb-4">
-            "Building scalable AI-powered full-stack products with clean architecture and practical AI."
-          </p>
-
-          <div className={`${styles.heroSubText} mt-2 text-white-100 flex flex-col gap-2 py-2`}>
-            <span className="flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 sm:h-5 sm:w-5 text-[#915EFF]" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
-              </svg>
-              Software Eng. | Full-Stack Developer
-            </span>
-            <span className="flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 sm:h-5 sm:w-5 text-[#915EFF]" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
-              </svg>
-              AI Integration & LLMs
-            </span>
-          </div>
-
-          {/* Download CV Button with shine effect */}
-          <motion.a
-            href="/Shahryar_Amjad_Resume.pdf"
-            download="Shahryar_Amjad_Resume.pdf"
-            className="mt-6 relative overflow-hidden inline-flex items-center justify-center px-3 py-1.5 sm:px-5 sm:py-2.5 bg-[#915EFF] text-white font-medium rounded-lg shadow-lg hover:bg-[#7a4de6] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#915EFF] focus:ring-opacity-50"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            {/* Shine effect */}
-            <motion.span
-              className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent"
-              style={{ transform: 'skewX(-25deg)' }}
-              animate={{ x: ['-100%', '200%'] }}
-              transition={{ 
-                duration: 2, 
-                repeat: Infinity, 
-                ease: 'linear',
-                repeatType: 'loop'
-              }}
-            />
-            
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2 relative z-10" viewBox="0 0 20 20" fill="currentColor">
-              <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />
-            </svg>
-            <span className="text-xs sm:text-sm relative z-10">Grab My Resume</span>
-          </motion.a>
-        </div>
+    <section className="relative w-full min-h-screen flex flex-col justify-center overflow-hidden px-6 sm:px-12 pt-24 pb-16">
+      {/* ── Subtle Ambient Backdrop ───────────────── */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-[#915EFF]/14 blur-[130px]" />
+        <div
+          className="absolute inset-0 opacity-[0.035]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+            maskImage:
+              "radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 100%)",
+          }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-primary to-transparent" />
       </div>
 
-      <div className="absolute xs:bottom-20 bottom-24 w-full flex justify-center items-center">
+      {/* ── Centered Editorial Content ────────────── */}
+      <div className="relative z-10 max-w-4xl mx-auto w-full text-center flex flex-col items-center">
+        {/* Display Headline */}
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.08 }}
+          className="text-4xl sm:text-5xl lg:text-[60px] font-bold tracking-tight text-white leading-[1.1]"
+        >
+          Hi, I&apos;m{" "}
+          <span className="bg-gradient-to-r from-white via-white-100 to-[#a78bfa] bg-clip-text text-transparent">
+            Shahryar Amjad
+          </span>
+          .
+          <span className="block mt-2 text-white-100/85 font-semibold text-2xl sm:text-3xl lg:text-[38px] leading-[1.2]">
+            Full-Stack &amp; AI Engineer.
+          </span>
+        </motion.h1>
+
+        {/* Crisp Value Proposition */}
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.16 }}
+          className="mt-6 text-secondary text-base sm:text-lg max-w-xl leading-relaxed"
+        >
+          Turning complex ideas into fast, reliable software—from clean
+          architecture to production launch.
+        </motion.p>
+
+        {/* Primary CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.24 }}
+          className="mt-9 flex justify-center"
+        >
+          <button
+            type="button"
+            onClick={() => scrollToSection("about")}
+            className="group inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-tertiary/90 hover:bg-[#1d1642] border border-white/15 hover:border-[#915EFF]/60 text-white-100 hover:text-white text-sm font-medium tracking-tight transition-all duration-200 shadow-lg shadow-black/30 hover:-translate-y-0.5"
+          >
+            <FaUser className="text-[11px] text-[#a78bfa]" />
+            <span>About</span>
+          </button>
+        </motion.div>
+
+      </div>
+
+      {/* ── Minimal Scroll Cue ────────────────────── */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.5 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+      >
         <button
           type="button"
-          onClick={() => {
-            const aboutSection = document.getElementById("about");
-            if (aboutSection) {
-              aboutSection.scrollIntoView({ behavior: "smooth" });
-            }
-          }}
+          onClick={() => scrollToSection("about")}
+          aria-label="Scroll to about section"
+          className="group flex flex-col items-center gap-2 text-secondary/60 hover:text-white transition-colors"
         >
-          <motion.div 
-            className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-center p-2"
-            animate={{ y: [0, 8, 0] }}
-            whileHover={{ 
-              borderColor: "#915EFF",
-              scale: 1.1,
-              transition: { duration: 0.3 }
-            }}
-            transition={{
-              duration: 1.5,
-              repeat: Infinity,
-              repeatType: "reverse",
-              ease: "easeInOut"
-            }}
+          <span className="text-[10px] uppercase tracking-[0.25em]">Scroll</span>
+          <motion.span
+            animate={{ y: [0, 5, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           >
-            <motion.span 
-              className="block w-3 h-3 border-b-4 border-r-4 border-secondary rotate-45 transform"
-              whileHover={{ 
-                borderColor: "#915EFF",
-                transition: { duration: 0.3 }
-              }}
-            />
-          </motion.div>
+            <FaChevronDown className="text-xs text-[#a78bfa] group-hover:text-white transition-colors" />
+          </motion.span>
         </button>
-      </div>
+      </motion.div>
     </section>
   );
 };
 
 export default Hero;
-
