@@ -1,72 +1,91 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { SectionWrapper } from "../hoc";
-import { FaCode, FaMobileAlt, FaRobot, FaBrain, FaEye } from "react-icons/fa";
+import {
+  FaCode,
+  FaMobileAlt,
+  FaRobot,
+  FaBrain,
+  FaEye,
+  FaArrowRight,
+} from "react-icons/fa";
 import { skillAreas } from "../constants";
 
 const iconMap = {
-  web:      <FaCode />,
-  app:      <FaMobileAlt />,
-  rag:      <FaBrain />,
-  agentic:  <FaRobot />,
-  cv:       <FaEye />,
+  web: FaCode,
+  app: FaMobileAlt,
+  rag: FaBrain,
+  agentic: FaRobot,
+  cv: FaEye,
 };
 
 const Skills = () => {
   const [activeId, setActiveId] = useState("web");
-  const active = skillAreas.find((s) => s.id === activeId);
+  const navigate = useNavigate();
+  const active = skillAreas.find((s) => s.id === activeId) || skillAreas[0];
+  const ActiveIcon = iconMap[active.id];
+
+  const handleContactClick = () => {
+    navigate("/");
+    setTimeout(() => {
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    }, 150);
+  };
 
   return (
     <section className="pt-8 pb-20">
-      {/* Header */}
+      {/* ── Editorial Header ──────────────────────── */}
       <div className="mb-10">
-        <p className="text-secondary uppercase text-xs tracking-[0.25em] mb-2">
+        <p className="text-secondary uppercase text-sm tracking-wider">
           Expertise
         </p>
-        <h1 className="text-white text-2xl md:text-3xl font-bold tracking-tight">
-          A practical,{" "}
-          <span className="text-[#915EFF]">product-focused</span> skillset.
-        </h1>
-        <p className="mt-2 text-secondary text-[14px] max-w-2xl leading-relaxed">
-          Full-stack web and mobile development, AI integrations, agentic workflows,
-          and computer vision — built to ship real products.
+        <h1 className="text-white text-3xl font-bold mt-1">Skills.</h1>
+        <p className="mt-3 text-secondary text-[16px] max-w-2xl leading-relaxed">
+          Practical engineering across full-stack web and mobile apps, AI systems,
+          chatbots, agentic workflows, and computer vision.
         </p>
       </div>
 
-      {/* Two-panel layout */}
-      <div className="flex flex-col md:flex-row gap-5 min-h-[520px]">
-
-        {/* ── Left sidebar ── */}
-        <div className="md:w-[260px] flex-shrink-0 flex flex-col gap-1.5">
-          <p className="text-[#915EFF] uppercase text-[11px] tracking-[0.2em] font-semibold mb-2 px-1">
-            Skill Areas
-          </p>
-
+      {/* ── Connected Two-Panel Layout ────────────── */}
+      <div className="flex flex-col md:flex-row gap-6 items-stretch">
+        {/* Left Sidebar */}
+        <div className="md:w-[270px] flex-shrink-0 flex flex-col gap-2">
           {skillAreas.map((area) => {
+            const Icon = iconMap[area.id];
             const isActive = area.id === activeId;
             return (
               <button
                 key={area.id}
+                type="button"
                 onClick={() => setActiveId(area.id)}
-                className={`w-full text-left rounded-xl px-3 py-3 transition-all duration-300 flex items-start gap-2.5 group
-                  ${
-                    isActive
-                      ? "bg-[#1a0f2e] border border-[#915EFF]/60 shadow-lg shadow-[#915EFF]/15"
-                      : "bg-white/[0.03] hover:bg-white/[0.07] border border-white/10"
-                  }`}
+                className={`w-full text-left rounded-xl px-3.5 py-3.5 transition-all duration-200 flex items-start gap-3 border group ${
+                  isActive
+                    ? "bg-[#100d25] border-[#915EFF]/50 shadow-lg shadow-black/20"
+                    : "bg-white/[0.02] hover:bg-white/[0.05] border-white/[0.07] hover:border-white/15"
+                }`}
               >
                 <span
-                  className={`w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0 mt-0.5
-                    ${isActive ? "bg-[#915EFF]/20 text-[#915EFF]" : "bg-white/5 text-secondary group-hover:bg-[#915EFF]/15 group-hover:text-[#915EFF]"}`}
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm flex-shrink-0 mt-0.5 transition-colors ${
+                    isActive
+                      ? "bg-[#915EFF]/20 text-[#915EFF]"
+                      : "bg-white/[0.05] text-secondary group-hover:text-white"
+                  }`}
                 >
-                  {iconMap[area.id]}
+                  {Icon && <Icon />}
                 </span>
 
-                <div>
-                  <p className={`text-sm font-semibold leading-tight ${isActive ? "text-white" : "text-white/80 group-hover:text-white"}`}>
+                <div className="min-w-0">
+                  <p
+                    className={`text-sm font-semibold leading-snug transition-colors ${
+                      isActive
+                        ? "text-white"
+                        : "text-white-100/80 group-hover:text-white"
+                    }`}
+                  >
                     {area.title}
                   </p>
-                  <p className={`text-[11px] mt-1 leading-relaxed line-clamp-2 ${isActive ? "text-[#aaa6c3]" : "text-white/35 group-hover:text-white/55"}`}>
+                  <p className="text-xs text-secondary/75 mt-1 leading-relaxed line-clamp-2">
                     {area.subtitle}
                   </p>
                 </div>
@@ -75,71 +94,62 @@ const Skills = () => {
           })}
         </div>
 
-        {/* ── Right detail panel ── */}
-        <div className="flex-1 bg-white/[0.03] border border-white/10 rounded-2xl p-5 md:p-6 flex flex-col">
+        {/* Right Detail Panel */}
+        <div className="flex-1 rounded-2xl bg-[#100d25]/80 border border-white/[0.08] p-6 md:p-8 flex flex-col">
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeId}
-              initial={{ opacity: 0, y: 10 }}
+              key={active.id}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col gap-5 h-full"
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col gap-6 h-full"
             >
-              {/* Panel header */}
-              <div className="flex items-center gap-4">
-                <span className="w-12 h-12 rounded-xl bg-[#915EFF]/20 border border-[#915EFF]/40 flex items-center justify-center text-2xl text-[#915EFF]">
-                  {iconMap[active.id]}
+              {/* Panel Header */}
+              <div className="flex items-start gap-4">
+                <span className="w-12 h-12 rounded-xl bg-[#915EFF]/15 border border-[#915EFF]/35 flex items-center justify-center text-xl text-[#915EFF] flex-shrink-0">
+                  {ActiveIcon && <ActiveIcon />}
                 </span>
                 <div>
-                  <h2 className="text-white text-xl font-bold leading-tight">
+                  <h2 className="text-white text-xl font-bold leading-snug">
                     {active.title}
                   </h2>
-                  <p className="text-white/50 text-[13px] mt-0.5 leading-relaxed">
+                  <p className="text-secondary text-sm mt-1 leading-relaxed max-w-2xl">
                     {active.subtitle}
                   </p>
                 </div>
               </div>
 
-              {/* Divider */}
-              <div className="border-t border-white/10" />
+              <div className="h-[1px] w-full bg-white/[0.08]" />
 
-              {/* Key Capabilities */}
+              {/* Capabilities */}
               <div>
-                <p className="text-[#915EFF] uppercase text-[11px] tracking-[0.2em] font-semibold mb-3">
-                  Key Capabilities
+                <p className="text-secondary uppercase text-[11px] tracking-[0.18em] font-medium mb-3.5">
+                  Capabilities
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
                   {active.capabilities.map((cap) => (
-                    <div
+                    <li
                       key={cap}
-                      className="flex items-center gap-2 bg-white/[0.05] border border-white/10 rounded-lg px-3 py-2 hover:border-[#915EFF]/40 transition-colors duration-200"
+                      className="flex items-start gap-2.5 text-white-100/85 text-sm leading-relaxed"
                     >
-                      <svg
-                        className="w-3.5 h-3.5 text-[#915EFF] flex-shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        viewBox="0 0 24 24"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                      <span className="text-white/80 text-[12px]">{cap}</span>
-                    </div>
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#915EFF] mt-2 flex-shrink-0" />
+                      <span>{cap}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
               {/* Core Technologies */}
               <div>
-                <p className="text-[#915EFF] uppercase text-[11px] tracking-[0.2em] font-semibold mb-3">
-                  Core Technologies
+                <p className="text-secondary uppercase text-[11px] tracking-[0.18em] font-medium mb-3">
+                  Core Stack
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {active.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 rounded-lg bg-[#915EFF]/10 border border-[#915EFF]/25 text-white/75 text-[12px] hover:bg-[#915EFF]/20 hover:text-white hover:border-[#915EFF]/50 transition-all duration-200"
+                      className="px-3 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-secondary text-xs hover:text-white hover:border-white/20 transition-colors"
                     >
                       {tech}
                     </span>
@@ -148,22 +158,22 @@ const Skills = () => {
               </div>
 
               {/* CTA */}
-              <div className="mt-auto pt-2">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 bg-white hover:bg-white/90 text-black text-xs font-semibold px-4 py-2 rounded-lg shadow hover:shadow-md transition-all duration-200"
+              <div className="mt-auto pt-4 border-t border-white/[0.06]">
+                <button
+                  type="button"
+                  onClick={handleContactClick}
+                  className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-white/15 hover:border-[#915EFF]/60 bg-white/[0.03] hover:bg-[#915EFF]/10 text-white-100 hover:text-white text-xs font-medium transition-all duration-300"
                 >
-                  Get started with {active.title}
-                </a>
+                  <span>Start a project in {active.title}</span>
+                  <FaArrowRight className="text-[10px] text-[#915EFF] transition-transform duration-300 group-hover:translate-x-1" />
+                </button>
               </div>
-
             </motion.div>
           </AnimatePresence>
         </div>
-
       </div>
     </section>
   );
 };
 
-export default SectionWrapper(Skills, "expertise");
+export default SectionWrapper(Skills, "skills");
