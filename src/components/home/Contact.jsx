@@ -6,6 +6,7 @@ import { IoSend } from "react-icons/io5";
 
 const ContactPage = () => {
   const formRef = useRef();
+  const sendingRef = useRef(false);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
 
@@ -16,6 +17,17 @@ const ContactPage = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (sendingRef.current) return;
+
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const message = form.message.trim();
+    if (!name || !email || !message) {
+      alert("Please fill in your name, email and message.");
+      return;
+    }
+
+    sendingRef.current = true;
     setLoading(true);
 
     emailjs
@@ -23,21 +35,23 @@ const ContactPage = () => {
         import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
         {
-          from_name: form.name,
+          from_name: name,
           to_name: "Shahryar",
-          from_email: form.email,
+          from_email: email,
           to_email: "shahryaramjadmos@gmail.com",
-          message: form.message,
+          message,
         },
         import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
       )
       .then(
         () => {
+          sendingRef.current = false;
           setLoading(false);
           alert("Thank you. I will get back to you as soon as possible.");
           setForm({ name: "", email: "", message: "" });
         },
         (error) => {
+          sendingRef.current = false;
           setLoading(false);
           console.error(error);
           alert("Ahh, something went wrong. Please try again.");
@@ -132,6 +146,7 @@ const ContactPage = () => {
                 <label className="text-white/70 text-[13px] font-medium">Name</label>
                 <input
                   type="text"
+                  required
                   name="name"
                   value={form.name}
                   onChange={handleChange}
@@ -143,6 +158,7 @@ const ContactPage = () => {
                 <label className="text-white/70 text-[13px] font-medium">Email</label>
                 <input
                   type="email"
+                  required
                   name="email"
                   value={form.email}
                   onChange={handleChange}
@@ -157,6 +173,7 @@ const ContactPage = () => {
               <label className="text-white/70 text-[13px] font-medium">Message</label>
               <textarea
                 rows={6}
+                required
                 name="message"
                 value={form.message}
                 onChange={handleChange}
@@ -169,9 +186,10 @@ const ContactPage = () => {
             <div className="flex justify-end pt-1">
               <motion.button
                 type="submit"
+                disabled={loading}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2 bg-[#915EFF] hover:bg-[#7a4de6] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors duration-200 shadow-lg shadow-[#915EFF]/25"
+                className="inline-flex items-center gap-2 bg-[#915EFF] hover:bg-[#7a4de6] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors duration-200 shadow-lg shadow-[#915EFF]/25 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {loading ? "Sending..." : "Send Message"}
                 <IoSend className="text-sm" />

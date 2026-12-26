@@ -1,23 +1,23 @@
 import creator from "./creator.jpg";
 
 import v3 from "./company/v3.jpeg";
-import portusx2 from "./portusx2.png";
+import portusx2 from "./portusx2.webp";
 import niten from "./company/niten.png";
 import flyrank from "./company/flyrank_logo.jpg";
 
-import carrent from "./carrent.png";
+import carrent from "./carrent.webp";
 import hci from "./hci.jpg";
-import doctorPortfolioImage from "./projects/doctorPortfolioImage.png";
-import artistPortfolioImage from "./projects/artistPortfolioImage.png";
-import bio from "./projects/bio.png";
-import hamnaPortfolioImage from "./projects/hamnaPortfolioImage.png";
+import doctorPortfolioImage from "./projects/doctorPortfolioImage.webp";
+import artistPortfolioImage from "./projects/artistPortfolioImage.webp";
+import bio from "./projects/bio.webp";
+import hamnaPortfolioImage from "./projects/hamnaPortfolioImage.webp";
 import portfolioCover from "./projects/portfolio_cover.jpg";
 import fypCoverImage from "./projects/fyp/fyp_cover_image.jpeg";
 import fypPpe1 from "./projects/fyp/ppe1.jpg";
 import floodAwareCover from "./projects/floodAware/floodAware_cover.jpeg";
 import aiCareerCover from "./projects/career/ai_career_cover.jpeg";
 import financeCover from "./projects/finance/finance_cover.jpeg";
-import legal from "./projects/legal.png";
+import legal from "./projects/legal.webp";
 
 import v3_letter from "./certifications/v3_letter.jpeg";
 import gender from "./certifications/gender.jpeg";
@@ -25,7 +25,7 @@ import gender2 from "./certifications/gender2.jpeg";
 import pp from "./certifications/pp.png";
 import word from "./certifications/office.png";
 import portusx from "./certifications/portusx.png";
-import bootcamp from "./certifications/bootcamp.png";
+import bootcamp from "./certifications/bootcamp.webp";
 import workshop from "./certifications/workshop.jpeg";
 import hpCybersecurity from "./certifications/hpCybersecurity.jpg";
 import hpResume from "./certifications/hpResume.jpg";

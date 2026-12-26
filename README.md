@@ -3,14 +3,14 @@
 Hi, I'm **Shahryar**  
 *"Pushing boundaries to make digital spaces feel like home."*  
 
-**Associate Software Engineer | Full Stack Developer (MERN, Next.js & FastAPI) | Exploring AI & Computer Vision | CUI ‘25**
+**Software Engineer | Full Stack Developer (MERN, Next.js & FastAPI) | Exploring AI & Computer Vision | CUI ‘25**
 
 ---
 
 ## 📖 Introduction  
 
 ### Overview  
-I am an **Associate Software Engineer** and **BS Computer Science graduate** from **COMSATS University Islamabad (CUI)**.  
+I am a **Software Engineer** and **BS Computer Science graduate** from **COMSATS University Islamabad (CUI)**, currently pursuing an **MSCS at NUML University Islamabad**.  
 With projects in **web development, YOLO, computer vision, AI, and machine learning**, I am passionate about building **scalable, user-friendly, and AI-powered applications**.  
 
 ---
@@ -33,8 +33,14 @@ With projects in **web development, YOLO, computer vision, AI, and machine learn
 
 ## 💼 Work Experience  
 
+### 🤖 FlyRank AI  
+**Front-end AI Engineer - Internship**  
+*Jul 2026 – Present*  
+- Building **front-end interfaces** for **AI-powered products**.  
+- Using **Claude** in products while studying **AI frameworks** and core AI foundations.  
+
 ### 🏢 Nitensclue  
-**Associate Software Engineer**  
+**Software Engineer**  
 *Aug 2025 – Present*  
 - Developing **scalable web applications** using MERN, Next.js, and React Native.  
 - Integrating **APIs & cloud services** for end-to-end functionality.  
@@ -66,6 +72,14 @@ An **AI-powered construction site monitoring platform** with:
 - Forecasting for risk anticipation.  
 
 **Tech:** `React` • `Node.js` • `Express.js` • `MongoDB` • `Tailwind CSS` • `LangChain` • `AI Tools` • `Python` • `OpenCV` • `YOLOv8`  
+
+---
+
+### ⚖️ LLM-Powered Legal Chatbot  
+Full-stack RAG chatbot that searches case law by meaning using natural language queries.  
+🔗 [Live demo](https://legal-semantic-search-kappa.vercel.app/)  
+
+**Tech:** `Next.js` • `LangChain` • `Pinecone` • `Voyage Embeddings` • `Tailwind CSS`  
 
 ---
 
@@ -127,6 +141,9 @@ A collection of **credentials, workshops, experience letters, and certifications
 
 ## 🎓 My Educational Journey  
 
+- **NUML University Islamabad**  
+  *MS Computer Science – Sep 2026 – Present*  
+
 - **COMSATS University Islamabad (CUI)**  
   *BS Computer Science – FA21 – SP25*  
 
@@ -145,7 +162,7 @@ A collection of **credentials, workshops, experience letters, and certifications
 📧 **Email:** shahryaramjadmos@gmail.com  
 🔗 **LinkedIn:** [Shahryar Amjad](https://www.linkedin.com/in/muhammad-shahryar-amjad-270185364/)  
 💻 **GitHub:** [itshahryar](https://github.com/itshahryar)  
-📷 **Instagram:** [its._shahryar](https://www.instagram.com/its._shahryar)  
+📷 **Instagram:** [shahryar.ig](https://www.instagram.com/shahryar.ig/)  
 🌍 **Facebook:** [shahryar](https://www.facebook.com/share/1Ao4ESuB99/)  
 
 ---

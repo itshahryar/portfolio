@@ -4,6 +4,7 @@ import SkillsPage from "./SkillsPage";
 import ProjectsPage from "./ProjectsPage";
 import ProjectDetailsPage from "./ProjectDetailsPage";
 import CertificationsPage from "./CertificationsPage";
+import NotFoundPage from "./NotFoundPage";
 
 export {
   HomePage,
@@ -12,4 +13,5 @@ export {
   ProjectsPage,
   ProjectDetailsPage,
   CertificationsPage,
+  NotFoundPage,
 };

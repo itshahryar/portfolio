@@ -43,7 +43,7 @@ export const quickLinks = [
     icon: FaCertificate,
     title: "Credentials & Certifications",
     description:
-      "Academic credentials, certifications, experience letters, workshops, and recommendation letters for admissions and scholarships.",
+      "Academic credentials, certifications, experience letters, and workshops.",
     path: "/certifications",
   },
   {

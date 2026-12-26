@@ -12,7 +12,6 @@ import {
   pp,
   gender,
   gender2,
-  cui,
 } from "../assets";
 
 export const certifications = [
@@ -120,22 +119,6 @@ export const certifications = [
     image: gender2,
     type: "social-impact",
     downloadTo: "/certificates/un-women-gender.pdf"
-  },
-  {
-    title: "Letter of Recommendation",
-    date: "2026",
-    issuedBy: "COMSATS University Islamabad",
-    image: cui,
-    type: "recommendation",
-    downloadTo: "/certificates/recommendation-1.pdf"
-  },
-  {
-    title: "Letter of Recommendation",
-    date: "2026",
-    issuedBy: "COMSATS University Islamabad",
-    image: cui,
-    type: "recommendation",
-    downloadTo: "/certificates/recommendation-2.pdf"
   },
 ];
 

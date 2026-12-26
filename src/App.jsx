@@ -8,6 +8,7 @@ import {
   SkillsPage,
   ProjectDetailsPage,
   CertificationsPage,
+  NotFoundPage,
 } from "./pages";
 
 const App = () => {
@@ -54,6 +55,14 @@ const App = () => {
           element={
             <MainLayout>
               <CertificationsPage />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <MainLayout>
+              <NotFoundPage />
             </MainLayout>
           }
         />
