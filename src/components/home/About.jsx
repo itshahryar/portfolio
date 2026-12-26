@@ -3,8 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaDownload } from "react-icons/fa";
 
-import { creator } from "../../assets";
 import { SectionWrapper } from "../../hoc";
+import CodeCard from "./CodeCard";
 
 const About = () => {
   const navigate = useNavigate();
@@ -20,7 +20,7 @@ const About = () => {
   return (
     <section className="py-10 lg:py-16">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        {/* ── Left: Clean Portrait Frame ──────────── */}
+        {/* ── Left: Self-typing Code Card ─────────── */}
         <motion.div
           initial={{ opacity: 0, x: -16 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -28,14 +28,7 @@ const About = () => {
           transition={{ duration: 0.45 }}
           className="lg:col-span-5 flex justify-center lg:justify-start"
         >
-          <div className="relative w-full max-w-sm aspect-[4/4.6] rounded-2xl overflow-hidden bg-[#100d25]/80 border border-white/[0.08] shadow-2xl shadow-black/40">
-            <img
-              src={creator}
-              alt="Shahryar Amjad"
-              className="w-full h-full object-cover object-top"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050816]/70 via-transparent to-transparent pointer-events-none" />
-          </div>
+          <CodeCard />
         </motion.div>
 
         {/* ── Right: Editorial Bio & Actions ──────── */}

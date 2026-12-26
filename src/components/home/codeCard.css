@@ -1,0 +1,4 @@
+.code-card,
+.code-card * {
+  font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}

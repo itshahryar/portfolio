@@ -4,7 +4,7 @@ import { Navbar, Footer } from "../components";
 const MainLayout = ({ children, headerExtra = null }) => {
   return (
     <div className="relative z-0 bg-primary min-h-screen flex flex-col">
-      <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
+      <div>
         <Navbar />
         {headerExtra}
       </div>
