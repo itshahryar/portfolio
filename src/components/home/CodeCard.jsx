@@ -11,7 +11,6 @@ const COLORS = {
   name: "#82aaff",
   key: "#a78bfa",
   string: "#b8e6a3",
-  number: "#f7b27a",
   plain: "#b9b5cf",
 };
 
@@ -26,6 +25,10 @@ const list = (key, items) => [
   [plain("  "), plain("],")],
 ];
 
+// Collections count each site inside them. Rounded down to the ten: 11 builds read as "10+"
+const builds = projects.reduce((sum, p) => sum + (p.subProjects?.length || 1), 0);
+const projectCount = builds < 10 ? String(builds) : `${Math.floor(builds / 10) * 10}+`;
+
 const buildLines = () => {
   const current = experiences.filter((e) => e.date.includes("Present"));
   const studying = educationData.find((e) => e.year.includes("Present"));
@@ -35,7 +38,7 @@ const buildLines = () => {
     ...list("workingAt", current.map((e) => e.company_name)),
     ...(studying ? [field("studying", string(`${studying.program} at ${studying.school.split(" ")[0]}`))] : []),
     ...list("builds", ["Web & mobile apps", "RAG chatbots", "AI agents", "Computer vision"]),
-    field("projects", ["number", String(projects.length)]),
+    field("projects", string(projectCount)),
     [plain("};")],
     [],
     [["keyword", "export default "], ["name", "shahryar"], plain(";")],
